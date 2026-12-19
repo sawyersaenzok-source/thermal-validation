@@ -180,3 +180,15 @@ Work in gates. Each must pass before the next download.
   fixed beforehand. Test (1) index vs. surprise, (2) price move from
   the close before to the close after vs. surprise, (3) the same move vs. index. Coal miners'
   shares are measured net of their local stock index.
+
+## 2.4 Shutdown detection, US lake plants (EXPLORATORY, rules written before running)
+
+- **Shut month-long window:** 30 days with zero plant load in every hour. **Running
+  window:** load above 0 in at least 80% of hours. Others are ignored. Windows are
+  consecutive, non-overlapping 30-day blocks from 2023-01-01.
+- **Score:** mean dT of the window's passes, minus the plant's median dT over running
+  windows in other blocks, divided by the spread (SD) of single running passes.
+- Report AUC (shut vs. running, within plant) by number of passes, and the share of
+  shut windows caught at a threshold that falsely flags 5% of running windows.
+- Same for placebo water. Season is a known confounder, so also use
+  season-adjusted dT.
