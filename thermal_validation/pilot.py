@@ -1,8 +1,8 @@
-"""Pilot analysis: plant dT vs. gross load, development years 2023-2024 only.
+"""Plant dT vs. gross load, development years 2023-2024 only.
 
 Rules (PLAN.md), fixed before the first run:
-- Tier 1 scenes, one per plant per day; background >= 80% clear; target >= 80%
-  valid data. Cloud flags on the target are recorded, not used to drop.
+- Tier 1 scenes, one per plant per day; background and target each >= 80% clear,
+  target >= 80% valid data. (The pilot in FINDINGS.md kept cloudy targets.)
 - dT = 90th percentile of target ST minus median of clear background ST.
 - on = load > 0 in the overpass hour and the 3 before; off = 0 in all four;
   anything mixed is dropped from the on/off test.
@@ -24,6 +24,22 @@ PLACEBO = {
     (55687, "condenser + turbines"): box(450, -130, 645, 55),  # cleared pad
     (55372, "power block + towers"): box(110, 385, 290, 555),  # bare yard with sheds
 }
+
+
+MIN_CLEAR = 0.8
+# Plants analyzed as one site with a neighbor: sum these CAMPD ids.
+SITE_IDS = {59812: (59812, 55139)}
+
+
+def drop_reason(bg_clear, target_clear, target_valid) -> str:
+    """Why a pass is unusable, or '' to keep it."""
+    if bg_clear < MIN_CLEAR:
+        return "background cloud"
+    if target_valid < MIN_CLEAR:
+        return "target no data"
+    if target_clear < MIN_CLEAR:
+        return "target cloud"
+    return ""
 
 
 def auc(score, on) -> float:
@@ -91,7 +107,7 @@ def shuffle_p(d, fn, col, n=2000, seed=0):
 
 
 def load_series(pid: int) -> pd.Series:
-    d = pd.concat(pd.read_csv(f"data/load/{pid}_{y}.csv") for y in YEARS)
+    d = pd.concat(pd.read_csv(f"data/load/{i}_{y}.csv") for i in SITE_IDS.get(pid, (pid,)) for y in YEARS)
     t = pd.to_datetime(d.date) + pd.to_timedelta(d.hour, unit="h")
     return d.grossLoad.fillna(0).groupby(t).sum().sort_index()
 
@@ -103,7 +119,7 @@ def observations(pid: int, plants: pd.DataFrame) -> pd.DataFrame:
     idx["when"] = pd.to_datetime(idx.datetime, utc=True)
     idx = idx[(idx.tier == "T1") & idx.when.dt.year.isin(YEARS)]
     idx = idx.assign(day=idx.when.dt.date).drop_duplicates("day")
-    rows = []
+    rows, dropped = [], []
     for r in idx.itertuples():
         with rasterio.open(r.file) as d:
             k, clear, crs, tr = st_kelvin(d.read(1)), is_clear(d.read(3)), d.crs, d.transform
@@ -115,7 +131,10 @@ def observations(pid: int, plants: pd.DataFrame) -> pd.DataFrame:
                  for n, p in {**polys, "placebo": PLACEBO[pid, pair]}.items()}
             bg = k[m["background"] & clear]
             valid = np.isfinite(k[m["target"]]).mean()
-            if clear[m["background"]].mean() < 0.8 or not np.isfinite(bg).any() or valid < 0.8:
+            reason = drop_reason(clear[m["background"]].mean(), clear[m["target"]].mean(), valid)
+            if reason or not np.isfinite(bg).any():
+                dropped.append({"pid": pid, "pair": pair, "reason": reason or "background no data",
+                                "state": state(back(4))})
                 continue
             b = np.nanmedian(bg)
             pl = k[m["placebo"]]
@@ -127,6 +146,8 @@ def observations(pid: int, plants: pd.DataFrame) -> pd.DataFrame:
                 "target_clear": clear[m["target"]].mean(), "state": state(back(4)),
                 "mw": load.get(t, np.nan), **{f"mw{n}": back(n).mean() for n in (3, 6, 24)},
             })
+    if dropped:
+        print("dropped passes:\n", pd.DataFrame(dropped).value_counts(["pid", "pair", "reason", "state"], sort=False).to_string())
     out = pd.DataFrame(rows)
     out["ym"] = out.when.dt.strftime("%Y-%m")
     return out

@@ -1,7 +1,7 @@
 import numpy as np
 import pandas as pd
 
-from thermal_validation.pilot import auc, residual, shuffle_p, spearman, state
+from thermal_validation.pilot import auc, drop_reason, residual, shuffle_p, spearman, state
 
 
 def test_auc():
@@ -31,3 +31,9 @@ def test_shuffle_p_detects_signal_within_quarter():
     on = np.arange(80) % 2
     d = pd.DataFrame({"when": when, "on": on, "x": on * 1.0})
     assert shuffle_p(d, lambda z: auc(z.x, z.on == 1), "on", n=200) < 0.01
+
+
+def test_cloudy_target_is_dropped():
+    assert drop_reason(1.0, 0.5, 1.0) == "target cloud"
+    assert drop_reason(0.5, 1.0, 1.0) == "background cloud"
+    assert drop_reason(0.9, 0.9, 1.0) == ""

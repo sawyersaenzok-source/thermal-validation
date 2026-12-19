@@ -33,8 +33,8 @@ Apex's target and background, and check its load as a covariate).
    looking at load. The background is a nearby ring of similar land, or
    for lakes, lake water far from the discharge.
 2. dT = 90th percentile of target ST minus median of background ST.
-3. Keep a pass if the background ring is >= 80% clear. Record plant pixels
-   flagged as cloud, but don't drop the pass for them.
+3. Keep a pass only if background and target are each >= 80% clear (changed for
+   stage 2; see below).
 
 Pilot outlines (`thermal_validation/outlines.py`) were drawn before any load was
 joined to imagery. Two differences from the text above: a load-blind mean
@@ -63,6 +63,22 @@ Proposed pass marks on 2025, set now: on/off works for a cooling group if its
 median plant AUC is >= 0.80 and beats both the season-only model and the
 placebo. MW works if median Spearman is >= 0.40 with a bootstrap 95% interval
 above 0. Report every plant and group, including failures.
+
+## Stage 2 changes (fixed 2026-12-19, before any new plant was analyzed)
+
+1. **Cloud rule.** Drop a pass if the target is under 80% clear. The pilot kept
+   these, which let real cloud in. Steam flagged as cloud is now lost too, so
+   report dropped on- and off-passes per plant.
+2. **Main hypothesis: cooling lakes.** The 2025 pass marks are judged on the
+   7-plant lake group. Also report it without Sooner, since Sooner suggested the
+   hypothesis. The other three groups are secondary.
+3. **Switch check (secondary test).** For consecutive on/off passes at most 24
+   days apart where the plant changed state, dT should rise on start-up and fall
+   on shutdown. Mark: at least 75% in the right direction, pooled over the lake
+   group, and the placebo site does worse.
+
+Load handling: Wolf Hollow I and II are summed. Silverhawk is tested as a
+covariate for Apex.
 
 ## Stages
 

@@ -59,5 +59,6 @@ in real cloud: one Higgins pass reads -23 C. Dropping cloud-flagged targets
 leaves the Sooner lake result unchanged (AUC 0.88, MW 0.79). The rule needs
 fixing before all 18 plants are run.
 
-Reproduce: `python -m thermal_validation.pilot`, then
+These numbers come from commit `dde5883`, before the stage 2 cloud rule.
+Reproduce there with: `python -m thermal_validation.pilot`, then
 `python -m thermal_validation.pilot_diagnostics`.

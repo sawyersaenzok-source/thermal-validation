@@ -11,11 +11,14 @@ Read `PLAN.md` before proposing or running an analysis. Put results in
 
 ## Status
 
-Plan approved 2026-12-18. The 3-plant pilot on 2023-2024 is done; see
-`FINDINGS.md`. Pilot outlines in `thermal_validation/outlines.py` were approved
-2026-12-19 and are frozen: don't move them after seeing results. Don't download
-the other 15 plants until the user approves stage 2. **2025 is the locked test:
-don't download its imagery or score it until the method is frozen.**
+- **Done:** 3-plant pilot on 2023-2024 (see `FINDINGS.md`).
+- **Now:** stage 2, the other 15 plants on 2023-2024, with the method changes
+  listed in `PLAN.md`. The user approved the downloads on 2026-12-19.
+- **Gate:** the user must approve the new outlines before any load is joined to
+  imagery for those 15 plants.
+- **Frozen:** pilot outlines. Never move an outline after seeing results.
+- **Locked:** 2025 is the final test. Don't download its imagery or score it
+  until the method is frozen.
 
 ## Domain rules (easy to get wrong)
 
@@ -30,8 +33,9 @@ don't download its imagery or score it until the method is frozen.**
   Planetary Computer calls the Landsat 8/9 band `lwir11`.
 - **TIRS measures at 100 m**, resampled to 30 m. Neighboring 30 m pixels are
   not independent.
-- **Steam plumes can be flagged as cloud.** Judge clear sky from the background
-  ring, not the plant's own pixels, or running hours get dropped.
+- **Cloud:** drop a pass if the background or the target is under 80% clear.
+  This loses some running hours when steam is flagged as cloud, so always report
+  how many on- and off-passes were dropped.
 - **Adjacent rows on one path image a plant twice in one pass.** Keep one
   observation per plant per pass.
 - **Never choose hotspot pixels using test-period load.** See `PLAN.md`.
