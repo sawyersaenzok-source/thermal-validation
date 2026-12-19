@@ -77,8 +77,15 @@ above 0. Report every plant and group, including failures.
    on shutdown. Mark: at least 75% in the right direction, pooled over the lake
    group, and the placebo site does worse.
 
-Load handling: Wolf Hollow I and II are summed. Silverhawk is tested as a
-covariate for Apex.
+Load handling (updated 2026-12-19, before results): Wolf Hollow II uses its own
+load, because aerial photos show plant I is about 700 m away, not 0.3 km. Wolf
+Hollow I is tested as a covariate for II, and Silverhawk for Apex: dT is adjusted
+for season and the neighbor's MW, then rescored.
+
+Reporting rules: an on/off AUC needs at least 5 on- and 5 off-passes, and a MW
+correlation at least 10 running passes. Sooner's power block is reported but not
+counted in any group. Group intervals resample the same calendar months for every
+plant.
 
 ## Stages
 

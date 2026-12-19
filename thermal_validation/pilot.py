@@ -14,6 +14,7 @@ import rasterio
 
 from thermal_validation.imagery import st_kelvin
 from thermal_validation.outlines import OUTLINES, box, is_clear, mask, to_crs
+from thermal_validation.outlines_stage2 import STAGE2
 from thermal_validation.timeutil import campd_hour
 
 YEARS = (2023, 2024)
@@ -27,8 +28,6 @@ PLACEBO = {
 
 
 MIN_CLEAR = 0.8
-# Plants analyzed as one site with a neighbor: sum these CAMPD ids.
-SITE_IDS = {59812: (59812, 55139)}
 
 
 def drop_reason(bg_clear, target_clear, target_valid) -> str:
@@ -107,13 +106,22 @@ def shuffle_p(d, fn, col, n=2000, seed=0):
 
 
 def load_series(pid: int) -> pd.Series:
-    d = pd.concat(pd.read_csv(f"data/load/{i}_{y}.csv") for i in SITE_IDS.get(pid, (pid,)) for y in YEARS)
+    d = pd.concat(pd.read_csv(f"data/load/{pid}_{y}.csv") for y in YEARS)
     t = pd.to_datetime(d.date) + pd.to_timedelta(d.hour, unit="h")
     return d.grossLoad.fillna(0).groupby(t).sum().sort_index()
 
 
+def outlines_for(pid: int) -> dict:
+    """epsg plus {pair name: {target, background, placebo}} for any plant."""
+    if pid in OUTLINES:
+        c = OUTLINES[pid]
+        return {"epsg": c["epsg"], "pairs": {k: {**v, "placebo": PLACEBO[pid, k]} for k, v in c["pairs"].items()}}
+    c = STAGE2[pid]
+    return {"epsg": c["epsg"], "pairs": {c["pair"]: {k: c[k] for k in ("target", "background", "placebo")}}}
+
+
 def observations(pid: int, plants: pd.DataFrame) -> pd.DataFrame:
-    cfg, load = OUTLINES[pid], load_series(pid)
+    cfg, load = outlines_for(pid), load_series(pid)
     lon, lat, st = plants.lon[pid], plants.lat[pid], plants.state[pid]
     idx = pd.read_csv(f"data/imagery/{pid}_index.csv")
     idx["when"] = pd.to_datetime(idx.datetime, utc=True)
@@ -128,7 +136,7 @@ def observations(pid: int, plants: pd.DataFrame) -> pd.DataFrame:
         back = lambda n: load.reindex(pd.date_range(t - pd.Timedelta(hours=n - 1), t, freq="h"))
         for pair, polys in cfg["pairs"].items():
             m = {n: mask(to_crs(p, lon, lat, cfg["epsg"], crs), k.shape, tr)
-                 for n, p in {**polys, "placebo": PLACEBO[pid, pair]}.items()}
+                 for n, p in polys.items()}
             bg = k[m["background"] & clear]
             valid = np.isfinite(k[m["target"]]).mean()
             reason = drop_reason(clear[m["background"]].mean(), clear[m["target"]].mean(), valid)
@@ -144,7 +152,7 @@ def observations(pid: int, plants: pd.DataFrame) -> pd.DataFrame:
                 "dT_mean": np.nanmean(k[m["target"]]) - b,
                 "placebo": np.nanpercentile(pl, 90) - b if np.isfinite(pl).mean() >= 0.8 else np.nan,
                 "target_clear": clear[m["target"]].mean(), "state": state(back(4)),
-                "mw": load.get(t, np.nan), **{f"mw{n}": back(n).mean() for n in (3, 6, 24)},
+                "hour": t, "mw": load.get(t, np.nan), **{f"mw{n}": back(n).mean() for n in (3, 6, 24)},
             })
     if dropped:
         print("dropped passes:\n", pd.DataFrame(dropped).value_counts(["pid", "pair", "reason", "state"], sort=False).to_string())
