@@ -193,7 +193,9 @@ Work in gates. Each must pass before the next download.
 - Same for placebo water. Season is a known confounder, so also use
   season-adjusted dT.
 
-## 2.5 Fallback: extended-shutdown detection. PROPOSAL, not approved
+## 2.5 Fallback: extended-shutdown detection. Step 1 approved 2026-12-19; steps 2-3 not
+
+Step 3 (China watch list) is on hold at the user's request.
 
 Replaces the 2.3 index, which stays on hold: clear passes fall short of 3 a month.
 
@@ -208,3 +210,32 @@ Replaces the 2.3 index, which stays on hold: clear passes fall short of 3 a mont
 - **Step 3, China watch list.** Only plants with a clear, unshared plume and at least
   2 clear passes a month. Flag only whole-plant shutdowns of 30 days or more, and
   check flags against public outage or company reports. No national index.
+
+## 2.6 ECOSTRESS at the 7 US lake plants (EXPLORATORY, rules written before download)
+
+- **Data:** ECO_L2T_LSTE v002 (70 m), 2023-01 to 2026-09, surface temperature and cloud
+  layers, 12 km windows. One map tile per plant, latest processing build.
+- **Location quality:** uncorrected scenes can be kilometers off. Main result uses only
+  scenes NASA flags Best or Good and not on its obstruction list. Scenes with no flag are
+  left out; a secondary run includes every scene.
+- One observation per plant per orbit: the scene covering more of the outlines.
+- Same outlines, placebo, dT, on/off rule, 80% cloud rule and minimum counts as the
+  locked test. Pixels are 70 m, so the smallest targets have only about 14-20.
+- **Night** = sun below the horizon at the plant; **day** = the rest. Scored separately.
+- Season-only model: day of year, background temperature and hour of day (pass times
+  vary), leaving out one calendar month at a time.
+- **Gate (from 2.5):** group median night AUC >= 0.75 and above the placebo's. Also report
+  whether it beats season alone, MW correlation, and dropped on- and off-passes.
+
+## 2.7 Quarterly aggregation, US lake plants (EXPLORATORY, rules written before running)
+
+- As 2.1 but by calendar quarter, Landsat passes only, 2023Q1 to 2026Q3 (15 quarters).
+  Truth: EPA generation averaged over every hour of the quarter.
+- Same within-plant correlation, 0.70 "usable" mark and baselines (same quarter in other
+  years; last quarter). Intervals resample quarters.
+- Draw k = 1 to 8 passes at random from quarters with at least 8; the focus is **k = 6**.
+  Repeat with true MW at the pass hour (perfect sensor).
+- **Year-on-year change** is the harder test, since that is what company reports give as
+  news: the change in dT against the change in generation, same quarter a year earlier.
+- Fleet: capacity-weighted 7-plant sum against a capacity-weighted dT index, as a stand-in
+  for a company total.
