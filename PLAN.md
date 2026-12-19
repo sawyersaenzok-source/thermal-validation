@@ -192,3 +192,19 @@ Work in gates. Each must pass before the next download.
   shut windows caught at a threshold that falsely flags 5% of running windows.
 - Same for placebo water. Season is a known confounder, so also use
   season-adjusted dT.
+
+## 2.5 Fallback: extended-shutdown detection. PROPOSAL, not approved
+
+Replaces the 2.3 index, which stays on hold: clear passes fall short of 3 a month.
+
+- **Step 1, does ECOSTRESS work here?** Crop ECOSTRESS passes for the 7 US lake plants,
+  2023-01 to 2026-09 (exploratory: these plants and dates are used up). Same boxes
+  and dT; score on/off separately for day and night. Continue only if night AUC >= 0.75
+  and above placebo.
+- **Step 2, locked US test.** New once-through US plants, none of the 7, chosen from load
+  history for having 30-day shutdowns. Freeze a rule that flags a plant as shut, then
+  score once. Pass: at least 70% of shutdowns caught, at most 2% of running windows
+  falsely flagged, and placebo no better than chance.
+- **Step 3, China watch list.** Only plants with a clear, unshared plume and at least
+  2 clear passes a month. Flag only whole-plant shutdowns of 30 days or more, and
+  check flags against public outage or company reports. No national index.

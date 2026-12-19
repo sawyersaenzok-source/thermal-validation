@@ -34,6 +34,21 @@ Within-plant correlation with EPA monthly generation.
   of capacity factor, against real year-on-year swings of about 2-4. Assumes US
   noise carries over.
 
+### More satellites for China (metadata only, 12 sampled plants, 2023-01 to 2026-11)
+- ECOSTRESS adds 2.0-6.3 passes a month at 11 plants (13 at Tianjin), about 60% at
+  night. Its catalog has no cloud data, so clear share (34%) is estimated from hourly
+  reanalysis cloud calibrated to Landsat's scene scores. That calibration is
+  daytime only and weak (82% agreement; catches 65% of clear scenes).
+- **Clear passes per month, median plant: Landsat 1.1, with ECOSTRESS 2.0-2.3.** Only
+  39% of plant-months reach 3, and 18% still have none. Tianjin is the outlier.
+- ASTER thermal ended 2026-01-16. Landsat 7 imagery over these plants ends in 2023.
+- SDGSAT-1 actual acquisitions could not be checked without an account.
+
+### Shutdown detection at US lake plants (EXPLORATORY)
+Ten 30-day shutdowns with a usable pass, at 4 plants or fewer, vs. 61 running windows.
+- dT: AUC 0.87; catches 5 of 10 at 5% false alarms. Placebo AUC 0.36.
+- Season-adjusted dT: AUC 0.82, catches 0 of 10. Too few events to settle it.
+
 ## 3. Locked test: 2025-01 to 2026-09 (scored once, 2026-12-19)
 
 Method frozen and pushed in commit `1265c7c` before any test data was downloaded.
