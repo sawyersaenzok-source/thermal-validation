@@ -1,4 +1,4 @@
-# Plan (proposed 2026-12-18, awaiting approval)
+# Plan (approved 2026-12-18)
 
 Question: does plant hotspot temperature minus nearby background, on clear
 Landsat 8/9 passes, track the plant's gross load in that hour?
@@ -35,6 +35,13 @@ Apex's target and background, and check its load as a covariate).
 2. dT = 90th percentile of target ST minus median of background ST.
 3. Keep a pass if the background ring is >= 80% clear. Record plant pixels
    flagged as cloud, but don't drop the pass for them.
+
+Pilot outlines (`thermal_validation/outlines.py`) were drawn before any load was
+joined to imagery. Two differences from the text above: a load-blind mean
+thermal image was also used to find Sooner's discharge side, and backgrounds are
+boxes on stable open land or water rather than rings, because solar arrays
+(Higgins) and irrigated fields (New Harquahala) surround the plants. Sooner has two
+pairs; **lake discharge is primary**, power block is secondary.
 
 ## Tests
 

@@ -11,9 +11,11 @@ Read `PLAN.md` before proposing or running an analysis. Put results in
 
 ## Status
 
-Planning. The plant list (`config/plants.csv`) and `PLAN.md` await the user's
-approval. **Do not download imagery or multi-year hourly load until they
-approve.**
+Plan approved 2026-12-18 (plants, Planetary Computer, pass marks, 3-plant
+pilot). Pilot load and imagery for 2023-2024 are downloaded. Outlines approved
+checking the outlines in `data/review/`; do not join load to imagery or compute
+any result until they approve them.** Don't download the other 15 plants or any
+2025 data before the pilot is reported.
 
 ## Domain rules (easy to get wrong)
 
@@ -50,3 +52,6 @@ pytest
 - Downloads and derived tables go in `data/` (gitignored).
 - Tests must not hit live APIs. Use fixtures.
 - `python -m thermal_validation.select_plants` reruns the plant ranking.
+- `python -m thermal_validation.campd 2023 2024 -- <ids>` downloads hourly load.
+- `python -m thermal_validation.imagery <start> <end> -- <ids>` downloads cropped scenes.
+- `python -m thermal_validation.outlines` redraws the review images.
