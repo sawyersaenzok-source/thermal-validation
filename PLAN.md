@@ -239,3 +239,130 @@ Replaces the 2.3 index, which stays on hold: clear passes fall short of 3 a mont
   news: the change in dT against the change in generation, same quarter a year earlier.
 - Fleet: capacity-weighted 7-plant sum against a capacity-weighted dT index, as a stand-in
   for a company total.
+
+## 2.8 China plant test. PROPOSAL, not approved, nothing downloaded
+
+**Question:** do satellite estimates track the quarterly generation that Huadian Power
+International and Shanghai Electric Power publish for named plants?
+
+**Plants.** Ten candidates have their own line in the filings. Four already look weak:
+
+| Candidate | Known problem |
+|---|---|
+| Laizhou, Qingdao, Wuhu, Changde (Huadian); Caojing, Binhai (Shanghai Electric) | none yet |
+| Changsha (Huadian) | no plume in the 2.2 sample; dropped |
+| Shantou Fengsheng (Huadian) | 3 km from the 4.1 GW Haimen plant; may share its plume |
+| Wujing (Shanghai Electric) | 0.5 km from Wujing-2 |
+| Waigaoqiao (Shanghai Electric) | its line covers only part of a 5.2 GW site |
+
+**Split.** Develop on 2019-2022. Lock 2023Q1 to 2026Q4 and score once. 2026Q4 isn't
+published until about January-February 2027, so estimates for it can be frozen first: the
+only fully unseen quarter.
+
+**Already seen, so the lock is not perfectly clean:** while scoping on 2026-12-19, plant
+figures were displayed for Huadian (2025Q3 and 2025 Jan-Sep in full, a few lines of 2026Q1
+and 2019) and Shanghai Electric (2026 Jan-Sep in full, a few from 2026 Jan-Jun and 2020),
+plus company totals. None was compared with imagery. Hence the numeric rules below.
+
+### Gate 0: US rehearsal, data already on disk (exploratory)
+Run the combined estimate below on the 7 US lake plants by quarter. Continue only if it
+scores at least as well as Landsat alone (0.64 level, 0.51 year on year).
+
+### Gate A: plumes, blind to generation
+- No generation table is opened until plant list, outlines and code are committed.
+- Landsat scenes from 2019-2022 only, the 12 clearest Tier 1 daytime scenes per plant.
+- **Plume:** the 2.2 rule (at least 0.1 km2 of connected water, within 4 km, averaging 1.0 C
+  or more above the scene's water median). It must also appear in at least two thirds
+  of scenes, including some in each half-year, since tides move plumes.
+- Then judge by eye. Drop a plant if another plant or factory could be heating the same
+  water, or if its published line covers only part of what heats the plume.
+- Draw target, same-water background and placebo water. Target: at least 10 ECOSTRESS pixels,
+  90 m or more from land. If the plume is missing at night, drop the ECOSTRESS part.
+- From public records, list each unit's start date. Use a plant only from its second full
+  quarter at constant capacity; a later expansion starts a new series.
+- **Stop if fewer than 4 plants remain.** At the 5-in-12 rate seen so far, stopping here
+  is a real possibility.
+
+### Combined estimate
+- Landsat 8/9 by day plus ECOSTRESS v002 by night (sun below the horizon, location flag Best
+  or Good, not obstructed). ECOSTRESS by day is left out: it barely beat season in 2.6.
+- Same dT, 80% cloud rule and one observation per plant per pass.
+- The two sensors read differently, so each pass becomes a z-score: dT minus that plant and
+  sensor's 2019-2022 mean, divided by its 2019-2022 spread. Frozen for the locked period.
+- Plant-quarter estimate = mean z-score over all passes. A quarter needs at least 3.
+- Also report each sensor alone, and scores by number of passes.
+
+Expected passes, from catalogs only (median of the 10 candidates, per quarter):
+
+| | 2019-2022 | 2023-2026 |
+|---|---|---|
+| Landsat scenes under 20% cloud | about 2 | about 3-4 |
+| ECOSTRESS night passes, before cloud and location checks | about 3-4 | about 6 |
+
+Landsat 9 only started in late 2021 and ECOSTRESS was sparse in southern China, so **many
+2019-2022 quarters may fall short of 3 passes.** Laizhou, Qingdao, Wuhu and Binhai are
+best covered. Report how many quarters are lost.
+
+### Gate B: development, 2019-2022
+- Truth: generation (not sales) as first printed, divided by hours in the quarter. Quarterly
+  column where given; otherwise the difference between cumulative filings.
+- Tables are opened only for 2019-2022. The 2023-2026 filings stay closed.
+- Set only the season adjustment here. Continue if the pooled within-plant correlation is
+  at least 0.40 and above placebo water. Then freeze and push the code.
+
+### Gate C: locked test, 2023Q1 to 2026Q4, scored once
+1. **Main:** pooled within-plant correlation of year-on-year changes >= 0.40, 95% interval
+   above 0 (resampling quarters), and above placebo water. US lakes scored 0.51.
+2. **Adds information:** lower out-of-sample error than the plant's same-quarter average plus
+   its last published quarter, with weights fitted on 2019-2022.
+3. Also report level correlation, each plant, each company and dropped quarters.
+
+"Works" needs 1 and 2. With 4-6 plants and 16 quarters sharing the same weather and
+demand, only a strong signal will pass; a miss could mean "undecided", not "disproven".
+
+Download size: Gate A about 200 MB; all gates roughly 2-3 GB, nearly all of it Landsat.
+
+## 2.9 Follow-on market test. SKETCH, only if 2.8 passes
+
+Paper research only: no trading, no orders, no live signals.
+
+**When the numbers come out** (exchange listing dates, 2019 to 2026, titles only):
+
+| Quarter | Huadian (600027, 1071.HK) | Shanghai Electric (600021) |
+|---|---|---|
+| Q1 | Apr 18-24 | Apr 9-17 |
+| Q2 (half-year filing) | Jul 15 - Aug 23 | Jul 10-25 |
+| Q3 (Jan-Sep filing) | Oct 14-24 | Oct 10-22 |
+| Q4 (full-year filing) | Jan 20 - Feb 8 | Jan 12-21 |
+
+- Dates move each year, so use the actual one. Huadian's Q1 2020 and full-year 2019 filings
+  didn't match the title search; Hong Kong copies appear to be dated 2020-04-23 and
+  2020-01-20. Confirm both.
+- Recent filings were posted at about 15:30-18:30 China time, the evening before the listing
+  date. Shanghai is closed by then (15:00), but **Hong Kong trades until 16:00**, so a
+  15:30 posting can move 1071.HK the same day. Exact times were found only from mid-2025.
+- Both companies published extra part-year totals in 2023 (Huadian Jan-Aug, Shanghai Electric
+  Jan-Aug and Jan-Nov). Treat those quarters' news as partly known already.
+
+**Steps**
+1. **Estimate before the filing.** Use only passes that would have been available by the day
+   before. Where old publication dates are lost, assume a fixed delay set beforehand from
+   current ones. Turn plant z-scores into TWh with 2019-2022 fits, and store them dated.
+2. **Estimate vs. reported.** First the covered plants' sum, then the company total. Coverage
+   limits the second: candidates are about a third of Huadian's tracked coal before any
+   plume is confirmed, and the companies also run gas, hydro, wind or solar.
+3. **Surprise.** No free analyst forecast of generation was found. Surprise = reported
+   year-on-year growth minus a forecast fixed beforehand (last quarter's growth plus
+   national thermal growth already published). Test whether our estimate predicts it.
+4. **Stock reaction.** Last close before posting to the next close, minus a local index fund
+   (510300 for Shanghai, 2800.HK for Hong Kong) and an average of other coal power
+   companies. Test reaction vs. surprise, then reaction vs. our estimate.
+5. Also check the drift from quarter end to the filing, in case the news leaks out earlier.
+
+**Limits to state up front**
+- 16 quarters x 2 companies = 32 events at most. That can reliably detect only a correlation of
+  about 0.5; real effects are likely smaller, so expect "undecided".
+- Profit depends on coal costs and power prices as much as volume. The same filings give
+  the average power price, and earnings sometimes come out close by: flag those events.
+- Huadian's two share lines are one event, not two.
+- Prices come from an unofficial free feed (Yahoo). Check dividends and trading halts.
