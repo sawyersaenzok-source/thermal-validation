@@ -195,7 +195,7 @@ Work in gates. Each must pass before the next download.
 
 ## 2.5 Fallback: extended-shutdown detection. Step 1 approved 2026-12-19; steps 2-3 not
 
-Step 3 (China watch list) is on hold at the user's request.
+Step 1 passed (FINDINGS.md section 5). Step 3 (China watch list) is on hold at the user's request.
 
 Replaces the 2.3 index, which stays on hold: clear passes fall short of 3 a month.
 

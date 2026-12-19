@@ -1,5 +1,113 @@
 # Findings
 
+## 5. Phase 2: ECOSTRESS, quarterly totals, listed companies (EXPLORATORY, 2026-12-19)
+
+### ECOSTRESS at the 7 US lake plants, 2023-01 to 2026-09
+**Step 1 gate passed: night AUC 0.80, against a mark of 0.75 and a placebo of 0.52.** Its
+interval (0.74-0.87) just reaches below the mark. Rules fixed in `d11ab6e` before download.
+
+| Group median | Night | Day |
+|---|---|---|
+| Usable passes a month per plant | 2.0 | 2.9 |
+| **On/off AUC** | **0.80** (0.74-0.87) | 0.75 (0.69-0.79) |
+| Season-and-hour-only AUC | 0.64 | 0.74 |
+| Placebo AUC | 0.52 | 0.54 |
+| MW correlation, running | 0.40 (0.11-0.51) | 0.30 (0.14-0.41) |
+| Placebo MW correlation | 0.01 | 0.15 |
+
+| Plant | Night on/off passes | Night AUC | Season | Placebo | Day AUC |
+|---|---|---|---|---|---|
+| Graham | 42 / 51 | 0.88 | 0.79 | 0.53 | 0.69 |
+| Sooner | 34 / 48 | 0.86 | 0.64 | 0.57 | 0.81 |
+| Lake Hubbard | 46 / 44 | 0.81 | 0.64 | 0.45 | 0.75 |
+| Coleto Creek | 60 / 17 | 0.80 | 0.59 | 0.52 | 0.61 |
+| Stryker Creek | 39 / 52 | 0.80 | 0.57 | 0.65 | 0.76 |
+| Handley | 28 / 61 | 0.79 | 0.69 | 0.42 | 0.79 |
+| Seminole | 58 / 32 | 0.63 | 0.68 | 0.32 | 0.75 |
+
+- **Night adds something real; day barely beats season** (0.75 vs. 0.74).
+- Night beats season at 6 of 7 plants. Seminole fails; its target is only 13 pixels.
+- Location flags matter: using every scene lowers night AUC to 0.76. 4,041 of 4,923
+  scenes were flagged Best or Good and unobstructed.
+- Cloud dropped 96 on- and 113 off-passes at night, 191 and 203 by day, so steam isn't
+  biasing it much. Another 390 and 551 orbits didn't image the plant.
+- Same plants, outlines and years as before, so this is not a confirmed result.
+
+### Quarterly aggregation, US lake plants, 2023Q1 to 2026Q3
+Landsat only, 105 plant-quarters, median 6 usable passes, none empty. Within-plant
+correlation with EPA generation. Rules fixed in `d11ab6e`.
+
+| | Level | Year-on-year change (77) |
+|---|---|---|
+| **Satellite dT** | **0.64** (0.39-0.82) | **0.51** (0.26-0.71) |
+| Season-adjusted dT | 0.36 (0.01-0.60) | 0.50 (0.22-0.71) |
+| Placebo water | 0.27 (0.06-0.49) | 0.20 (0.05-0.32) |
+| Perfect sensor, same passes | 0.79 (0.59-0.89) | 0.50 (0.20-0.69) |
+| Same quarter in other years | 0.66 (0.45-0.79) | |
+
+- **About 6 passes is borderline against the 0.70 "usable" mark.** Random draws of 6
+  score 0.59, and never reach 0.70 even at 8 (0.61). But quarters that really had 5-7
+  passes score 0.76 (0.47-0.94, 35 quarters; this cut was added after seeing results).
+  The draws come mostly from three plants, two of them the weakest.
+- No better than the same-quarter average alone, but it adds to it: R2 0.44 to 0.59 with
+  last quarter included (gain 0.05-0.28).
+- The year-on-year draws look high (0.82 at 6) but rest on only 23 pairs, 9 from Sooner.
+- **7 plants as a stand-in company:** level 0.86 (same-quarter average 0.89), year on year
+  0.78 over 11 quarters. Not evidence of plant heat: placebo water scores 0.74.
+
+### Chinese listed companies: what they publish
+All were checked in original filings except where marked.
+
+| Company | Frequency | Detail |
+|---|---|---|
+| **Huadian Power Intl** (600027, 1071.HK) | Quarterly | **Named plant companies**, generation and sales |
+| **Shanghai Electric Power** (600021) | Quarterly | **Named plants**, cumulative |
+| Huaneng Power Intl (600011, 0902.HK) | Quarterly | Province by fuel |
+| GD Power (600795) | Quarterly | Province by fuel |
+| Datang Intl (601991, 0991.HK) | Quarterly, cumulative | Province by fuel |
+| China Shenhua (601088) | Monthly | Company total |
+| China Resources Power (0836.HK) | Monthly | By fuel (news reports; plant list not confirmed) |
+| Guangdong Electric Power (000539) | Cumulative; Q1 and half-year seen | By fuel |
+| Zheneng Electric (600023) | Not found | Only in broker notes on its reports |
+
+- Filings come about 2-4 weeks after quarter end. Both plant tables exist back to at
+  least 2019-2020.
+- **This gives plant-level truth in China, which we thought didn't exist.** Candidates with
+  their own line: Laizhou, Qingdao, Wuhu, Changsha, Changde, Shantou (Huadian), and
+  Waigaoqiao, Caojing, Wujing, Binhai (Shanghai Electric). Huadian's Xiangyang is hidden
+  inside a Hubei total. Waigaoqiao's line is only part of the site, whose other units
+  belong to other companies.
+
+### Their plants among the 140 candidates
+Largest-owner match from the GEM tracker mirror, so approximate.
+
+| Company | Candidates | GW | Share of its tracked coal | Clear Landsat passes a month |
+|---|---|---|---|---|
+| Huaneng Power Intl | 19 | 45.8 | 49% | 1.3 |
+| Zheneng Electric | 10 | 29.4 | 77% | 1.0 |
+| China Shenhua | 8 | 21.3 | 48% | 1.3 |
+| Datang Intl | 8 | 17.8 | 35% | 1.2 |
+| China Resources Power | 9 | 17.2 | 39% | 1.3 |
+| Huadian Power Intl | 7 | 14.2 | 33% | 1.5 |
+| Guangdong Electric Power | 7 | 14.1 | 78% | 0.6 |
+| GD Power | 8 | 12.4 | 32% | 1.2 |
+| Shanghai Electric Power | 3 (+Binhai) | 4.5 | 79% | 1.0 |
+
+- **Candidates are not confirmed plumes.** If the 5-in-12 clear share from section 4 holds,
+  Huaneng's visible plants are about 20% of its coal capacity, too few to stand for the total.
+- Landsat alone gives about 3-4 clear passes a quarter here, not 6. ECOSTRESS would be
+  needed to reach 6-7.
+
+### Stock prices
+Free daily prices load from Yahoo Finance for all 9 companies, Shanghai, Shenzhen and
+Hong Kong lines tried, to 2026-12-17: from 2005 for most, 2013 for Zheneng. It is an
+unofficial feed with no guarantee. CSI 300 history did not load (one row). Only
+availability was checked: no returns were computed and nothing was saved. The Hang Seng and
+Shanghai Composite indexes and a CSI 300 fund (510300) do load, as benchmarks.
+
+Reproduce: `python -m thermal_validation.ecostress`, then `ecostress_score` and `quarterly` the
+same way, and `python scripts/china_owners.py`.
+
 ## 4. Phase 2 scoping (EXPLORATORY, 2026-12-19)
 
 ### Monthly activity at the 7 US lake plants, 2023-01 to 2026-09
