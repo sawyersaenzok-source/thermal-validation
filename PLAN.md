@@ -118,3 +118,30 @@ plant.
   10-11 AM standard time, so this can't see evening peaks.
 - Daytime sun heats roofs, coal piles and pavement whether or not a plant runs.
 - With 3 to 7 plants per group, group results are suggestive, not general.
+
+# Phase 2: monthly signal (started 2026-12-19)
+
+Still paper research: no trading and no orders.
+
+## 2.1 Monthly aggregation, US lake plants (EXPLORATORY)
+
+All 2023-01 to 2026-09 data has been seen at pass level, so nothing here can be a
+confirmed result. Rules written before running it:
+
+- **Estimate:** per plant-month, the mean dT over usable passes (same outlines,
+  cloud rule and dT as the locked test). Also a season-adjusted version (pass dT
+  minus the season design fitted on that plant's passes).
+- **Truth:** EPA generation averaged over every hour of the month (MW).
+- **Score:** correlation after removing each plant's own mean and scaling by its
+  own standard deviation, pooled over plants. Plants with under 8 months are
+  skipped. Intervals resample calendar months.
+- **How many passes:** (a) score by actual pass count; (b) from months with at
+  least 4 passes, draw k = 1, 2, 3, 4 at random and rescore; (c) the same draws
+  using true MW at the overpass hour in place of dT. (c) is the ceiling for a perfect
+  sensor, so it separates sampling error from sensor error.
+- **"Usable"** means a pooled within-plant correlation of at least 0.70 (about half
+  the variance). If no k reaches it, extrapolate and say so.
+- **Baselines:** the plant's average for that calendar month in other years, and
+  last month's generation. A signal has to add to these.
+- **Fleet:** average the plants' scaled estimates into one monthly index and compare
+  it with their average scaled generation.
