@@ -1,5 +1,71 @@
 # Findings
 
+## 2. Stage 2: all 18 plants, 2023-2024 (2026-12-19)
+
+Development data, so nothing here is a formal pass or fail. 2025 imagery has not
+been downloaded or scored. Outlines, placebo sites and rules were committed
+before the run.
+
+**Cooling-lake plants show the signal in all seven cases. The other groups don't
+show it consistently.**
+
+Group medians:
+
+| | Lakes (7) | Lakes without Sooner (6) | Coal/steam, tower (5) | Dry-cooled (3) | Wet-cooled (3) |
+|---|---|---|---|---|---|
+| On/off AUC | **0.89** (0.82-0.93) | **0.89** (0.82-0.94) | 0.62 (0.49-0.79) | 0.53 (0.40-0.68) | 0.35 (0.22-0.54) |
+| Season-only AUC | 0.78 | 0.77 | 0.60 | 0.53 | 0.69 |
+| Placebo AUC | 0.61 | 0.60 | 0.51 | 0.53 | 0.36 |
+| MW correlation, running | **0.63** (0.43-0.76) | **0.62** (0.39-0.75) | 0.04 | -0.23 | 0.21 |
+| Same, season-adjusted | 0.52 | 0.47 | 0.18 | 0.00 | 0.14 |
+| Season-only MW correlation | 0.14 | 0.12 | -0.04 | 0.13 | 0.38 |
+| Switches in right direction | **71/82** | 50/61 | 23/48 | 13/23 | 28/43 |
+| Placebo switches | 49/82 | 34/61 | 16/48 | 15/23 | 25/43 |
+
+Brackets are 95% intervals from resampling calendar months. Coronado and Wolf
+Hollow II had too few off-passes (3 and 2) for an on/off score.
+
+Lake plants:
+
+| | On/off passes | AUC | Season-only | MW correlation | Switches right |
+|---|---|---|---|---|---|
+| Graham | 26 / 17 | 0.92 | 0.88 | 0.45 | 7/9 |
+| Seminole | 27 / 17 | 0.92 | 0.68 | 0.68 | 9/11 |
+| Lake Hubbard | 41 / 28 | 0.89 | 0.75 | 0.63 | 12/13 |
+| Coleto Creek | 29 / 7 | 0.89 | 0.68 | 0.62 | 6/7 |
+| Sooner | 32 / 49 | 0.88 | 0.82 | 0.79 | 21/21 |
+| Stryker Creek | 22 / 32 | 0.83 | 0.78 | 0.65 | 9/10 |
+| Handley | 13 / 28 | 0.80 | 0.81 | 0.26 | 7/11 |
+
+### Cautions
+- **The on/off margin over season is modest.** Raw dT beats the season-only model
+  at 6 of 7 lakes; the median gap is 0.06 (0.00-0.19), or 0.10 (0.03-0.21)
+  without Sooner (exploratory). Season-adjusted AUC is 0.73, below the 0.80 mark.
+  MW is the stronger evidence: season explains little of it.
+- **Lake targets favor change.** Some were placed where temperature varied most in
+  these same two years. That was load-blind, but 2025 is the fair test.
+- **Handley is weak**, as its low-confidence outline suggested: no better than
+  season, and AUC fell from 0.94 in 2023 to 0.60 in 2024.
+
+### Leads outside lakes (not conclusions; picked out of many scores)
+- **Redbud:** AUC 0.82 vs. 0.50 for season; MW 0.53; switches 20/22 (placebo 14/22).
+- **Apex:** season-adjusted AUC 0.97 (placebo 0.60) and switches 8/9, but raw AUC
+  only 0.62, 14 off-passes and no MW signal.
+- **Hugo:** AUC 0.87, but its placebo scores 0.81, so probably season.
+
+### Neighbor covariates
+- Apex with Silverhawk's MW removed: adjusted AUC 0.96 (was 0.97). Silverhawk
+  doesn't explain it.
+- Wolf Hollow II with I's MW removed: MW correlation -0.23 (was -0.14). Plant I
+  wasn't masking a signal.
+
+### Cloud rule
+Target cloud dropped few lake passes (about 11 on, 18 off), so steam isn't
+biasing the lake result. It cost Sooner's power block 11 on and 37 off.
+
+Reproduce: `python -m thermal_validation.stage2`, then
+`python -m thermal_validation.stage2_checks`.
+
 ## 1. Pilot: 3 plants, 2023-2024 (2026-12-19)
 
 Development data only. 2025 is untouched. Outlines, placebo sites and code were

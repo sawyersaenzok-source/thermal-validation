@@ -11,16 +11,12 @@ Read `PLAN.md` before proposing or running an analysis. Put results in
 
 ## Status
 
-- **Done:** 3-plant pilot on 2023-2024 (see `FINDINGS.md`).
-- **Now:** stage 2, the other 15 plants on 2023-2024, with the method changes
-  listed in `PLAN.md`. The user approved the downloads on 2026-12-19.
-- **Waiting:** downloads are done. Outlines are drawn
-  (`thermal_validation/outlines_stage2.py`, sheets in `data/review2/`).
-- **Gate:** the user must approve the new outlines before any load is joined to
-  imagery for those 15 plants.
-- **Frozen:** pilot outlines. Never move an outline after seeing results.
-- **Locked:** 2025 is the final test. Don't download its imagery or score it
-  until the method is frozen.
+- **Done:** pilot and stage 2 on 2023-2024, all 18 plants. See `FINDINGS.md`:
+  cooling-lake plants show a signal, other groups don't consistently.
+- **Next:** the locked test. Wait for the user to approve the frozen method.
+- **Frozen:** all outlines and placebo sites. Never move one after seeing results.
+- **Locked:** don't download 2025 (or later) imagery or score it until the user
+  approves. Score it once.
 
 ## Domain rules (easy to get wrong)
 
@@ -61,4 +57,6 @@ pytest
 - `python -m thermal_validation.campd 2023 2024 -- <ids>` downloads hourly load.
 - `python -m thermal_validation.imagery <start> <end> -- <ids>` downloads cropped scenes.
 - `python -m thermal_validation.outlines` redraws the review images.
+- `python -m thermal_validation.stage2` scores all 18 plants; `stage2_checks` runs the
+  follow-ups and chart.
 - `python -m thermal_validation.pilot` runs the pilot; `pilot_diagnostics` runs the follow-ups.
