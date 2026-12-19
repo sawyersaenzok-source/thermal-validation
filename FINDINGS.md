@@ -1,5 +1,69 @@
 # Findings
 
+## 3. Locked test: 2025-01 to 2026-09 (scored once, 2026-12-19)
+
+Method frozen and pushed in commit `1265c7c` before any test data was downloaded.
+1,930 scenes and all unit-hours were present. The season model was fitted on
+2023-2024 and applied unchanged.
+
+**The 7 cooling-lake plants pass all three marks as a group. No other cooling type
+passes any.**
+
+| Lakes, group median | Mark | All 7 | Without Sooner (6) |
+|---|---|---|---|
+| On/off AUC | >= 0.80 | **0.83** (0.74-0.92) PASS | 0.803 (0.72-0.92) PASS, barely |
+| ...above season-only AUC | | 0.65 | 0.68 |
+| ...above placebo AUC | | 0.45 | 0.41 |
+| MW correlation, running | >= 0.40, interval > 0 | **0.50** (0.24-0.69) PASS | 0.39 (0.17-0.64) **FAIL** |
+| Switches, right direction | >= 75%, above placebo | **73/93 (78%)** PASS | 56/68 (82%) PASS |
+| ...placebo switches | | 34/93 | 24/68 |
+
+The official verdict is on all 7. "Without Sooner" is secondary, reported because
+Sooner suggested the lake hypothesis. The median AUC gap over season is 0.20
+(0.07-0.32), wider than in development.
+
+| Lake plant | On/off passes | AUC | Running passes | MW correlation | Switches |
+|---|---|---|---|---|---|
+| Graham | 12 / 27 | 0.91 | 13 | 0.01 (-0.46-0.63) | 10/11 |
+| Seminole | 26 / 10 | 0.90 | 27 | 0.56 (0.20-0.81) | 8/8 |
+| Sooner | 38 / 25 | 0.89 | 41 | 0.85 (0.67-0.92) | 17/25 |
+| Lake Hubbard | 36 / 27 | 0.83 | 43 | 0.65 (0.31-0.81) | 13/18 |
+| Stryker Creek | 25 / 28 | 0.77 | 26 | 0.50 (0.22-0.79) | 11/14 |
+| Coleto Creek | 14 / 6 | 0.76 | 14 | -0.10 (-0.59-0.39) | 5/5 |
+| Handley | 9 / 30 | 0.74 | 11 | 0.28 (-0.48-0.90) | 9/12 |
+
+### What this does and doesn't show
+- **On/off at lake plants is real but imperfect.** All 7 beat or tie season. An AUC
+  of 0.83 means a running pass looks warmer than an off pass about 83% of the
+  time, so single passes will often mislead.
+- **MW is proven at some plants, not all.** Four of 7 have correlations of 0.50 or
+  more with intervals above 0. The other three had only 11-14 running passes,
+  so they are undecided rather than disproven.
+- **Scores fell from development** (AUC 0.89 to 0.83, MW 0.63 to 0.50), as expected
+  when outlines were tuned to 2023-2024.
+- It ranks output within one plant. It does not give MW in absolute terms.
+- It sees 10-11 AM standard time only, on clear days: about 1 to 4 usable passes
+  a month per plant.
+- 7 plants in TX and OK, picked for frequent cycling. Baseload or other-climate
+  lake plants are untested. 2025 load was used to choose plants.
+
+### Other groups (secondary): all fail all marks
+| | Coal/steam, tower (5) | Dry-cooled (3) | Wet-cooled (3) |
+|---|---|---|---|
+| AUC | 0.74 | 0.48 | 0.38 |
+| Season-only AUC | 0.66 | 0.57 | 0.85 |
+| MW correlation | 0.23 | 0.21 | 0.00 |
+| Switches (placebo) | 21/37 (21/37) | 19/30 (13/30) | 21/39 (19/39) |
+
+- **Redbud didn't hold up:** AUC 0.68 vs. 0.69 for season.
+- **Apex half held up:** season-adjusted AUC 0.88 (0.97 before), 0.83 after also
+  removing Silverhawk's MW, switches 11/16 (placebo 4/16). But raw AUC is 0.57 and
+  MW runs backwards (-0.50).
+- Wolf Hollow II with I's MW removed: MW 0.41 (season-adjusted 0.51).
+
+Reproduce: output is in `data/final_output.txt` and `data/final_results.csv`.
+`final.py` refuses to score twice.
+
 ## 2. Stage 2: all 18 plants, 2023-2024 (2026-12-19)
 
 Development data, so nothing here is a formal pass or fail. 2025 imagery has not

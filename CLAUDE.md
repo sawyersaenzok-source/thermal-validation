@@ -11,13 +11,12 @@ Read `PLAN.md` before proposing or running an analysis. Put results in
 
 ## Status
 
-- **Done:** pilot and stage 2 on 2023-2024, all 18 plants. See `FINDINGS.md`:
-  cooling-lake plants show a signal, other groups don't consistently.
-- **Now:** the locked test, 2025-01 to 2026-09, approved 2026-12-19. Run
-  `python -m thermal_validation.final` once, after checking the downloads are complete.
-- **Frozen:** outlines, placebo sites, rules and pass marks (`PLAN.md`, "Locked test").
-- **Locked:** don't look at test-period dT against load in any other way before
-  scoring. Anything done afterward is exploratory.
+- **Done:** the locked test (2025-01 to 2026-09) was scored once on 2026-12-19.
+  Cooling-lake plants passed all three marks as a group; no other cooling type
+  passed any. See `FINDINGS.md`, including the limits.
+- **2023-01 to 2026-09 is now used up.** Any new analysis on it is exploratory. A
+  new claim needs new plants or later dates, with rules fixed first.
+- Don't change `final.py`, the outlines or the pass marks to revise this verdict.
 
 ## Domain rules (easy to get wrong)
 
