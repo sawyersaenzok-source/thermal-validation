@@ -4,6 +4,7 @@ One multi-band GeoTIFF of raw DNs per scene in data/imagery/<plant_id>/.
 Every scene is kept whatever its cloud cover; cloud is judged later, from the
 background area only.
 Run: python -m thermal_validation.imagery 2023-01-01 2024-12-31 -- 6095 55687
+Scenes from 2025 on go in <plant_id>_index_test.csv, never in the 2023-2024 index.
 """
 import csv
 import os
@@ -69,6 +70,8 @@ def fetch_scene(item, plant_id: int, lon: float, lat: float) -> dict:
 def main() -> None:
     split = sys.argv.index("--")
     start, end = sys.argv[1:split]
+    if start < "2025" <= end:
+        raise SystemExit("keep 2023-2024 and the test period in separate runs")
     plants = pd.read_csv("config/plants.csv").set_index("plant_id")
     client = pystac_client.Client.open(STAC)
     for pid in map(int, sys.argv[split + 1:]):
@@ -84,7 +87,7 @@ def main() -> None:
             if r not in bad:
                 r["error"] = ""
         OUT.mkdir(parents=True, exist_ok=True)
-        with open(OUT / f"{pid}_index.csv", "w", newline="") as f:
+        with open(OUT / (f"{pid}_index_test.csv" if start >= "2025" else f"{pid}_index.csv"), "w", newline="") as f:
             wr = csv.DictWriter(f, rows[0].keys())
             wr.writeheader()
             wr.writerows(sorted(rows, key=lambda r: r["datetime"]))

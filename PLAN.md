@@ -87,6 +87,24 @@ correlation at least 10 running passes. Sooner's power block is reported but not
 counted in any group. Group intervals resample the same calendar months for every
 plant.
 
+## Locked test (frozen 2026-12-19, before any test data was downloaded)
+
+- **Period:** 2025-01-01 to 2026-09-30, scored once. Extended past 2025 because
+  Coleto Creek and Seminole would have had too few off-passes. 2025 load was used
+  only to choose plants; 2026 has not been used at all.
+- **Frozen:** outlines, placebo sites, dT definition, cloud rule, on/off rule,
+  minimum counts, pass marks. Code: `thermal_validation/final.py`.
+- **Season model:** all coefficients fitted on 2023-2024 and applied unchanged.
+- **Main test, 7 lake plants:**
+  1. On/off passes if the median AUC is >= 0.80 and is above both the median
+     season-only AUC and the median placebo AUC.
+  2. MW passes if the median Spearman is >= 0.40 and its 95% interval is above 0.
+  3. Switch check (secondary) passes if >= 75% are in the right direction and the
+     placebo does worse.
+- Also reported: lakes without Sooner, the other groups, neighbor covariates,
+  the interval on the AUC gap over season, and dropped passes.
+- Any analysis added after scoring is labeled exploratory and can't change a verdict.
+
 ## Stages
 
 1. Pilot: 3 plants (Sooner, Higgins, New Harquahala), 2023-2024. Check the

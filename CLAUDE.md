@@ -13,10 +13,11 @@ Read `PLAN.md` before proposing or running an analysis. Put results in
 
 - **Done:** pilot and stage 2 on 2023-2024, all 18 plants. See `FINDINGS.md`:
   cooling-lake plants show a signal, other groups don't consistently.
-- **Next:** the locked test. Wait for the user to approve the frozen method.
-- **Frozen:** all outlines and placebo sites. Never move one after seeing results.
-- **Locked:** don't download 2025 (or later) imagery or score it until the user
-  approves. Score it once.
+- **Now:** the locked test, 2025-01 to 2026-09, approved 2026-12-19. Run
+  `python -m thermal_validation.final` once, after checking the downloads are complete.
+- **Frozen:** outlines, placebo sites, rules and pass marks (`PLAN.md`, "Locked test").
+- **Locked:** don't look at test-period dT against load in any other way before
+  scoring. Anything done afterward is exploratory.
 
 ## Domain rules (easy to get wrong)
 

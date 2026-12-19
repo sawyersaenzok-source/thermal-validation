@@ -105,8 +105,8 @@ def shuffle_p(d, fn, col, n=2000, seed=0):
     return (hits + 1) / (n + 1)
 
 
-def load_series(pid: int) -> pd.Series:
-    d = pd.concat(pd.read_csv(f"data/load/{pid}_{y}.csv") for y in YEARS)
+def load_series(pid: int, years=YEARS) -> pd.Series:
+    d = pd.concat(pd.read_csv(f"data/load/{pid}_{y}.csv") for y in years)
     t = pd.to_datetime(d.date) + pd.to_timedelta(d.hour, unit="h")
     return d.grossLoad.fillna(0).groupby(t).sum().sort_index()
 
@@ -120,12 +120,12 @@ def outlines_for(pid: int) -> dict:
     return {"epsg": c["epsg"], "pairs": {c["pair"]: {k: c[k] for k in ("target", "background", "placebo")}}}
 
 
-def observations(pid: int, plants: pd.DataFrame) -> pd.DataFrame:
-    cfg, load = outlines_for(pid), load_series(pid)
+def observations(pid: int, plants: pd.DataFrame, years=YEARS, suffix="") -> pd.DataFrame:
+    cfg, load = outlines_for(pid), load_series(pid, years)
     lon, lat, st = plants.lon[pid], plants.lat[pid], plants.state[pid]
-    idx = pd.read_csv(f"data/imagery/{pid}_index.csv")
+    idx = pd.read_csv(f"data/imagery/{pid}_index{suffix}.csv")
     idx["when"] = pd.to_datetime(idx.datetime, utc=True)
-    idx = idx[(idx.tier == "T1") & idx.when.dt.year.isin(YEARS)]
+    idx = idx[(idx.tier == "T1") & idx.when.dt.year.isin(years)]
     idx = idx.assign(day=idx.when.dt.date).drop_duplicates("day")
     rows, dropped = [], []
     for r in idx.itertuples():

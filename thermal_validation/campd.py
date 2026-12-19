@@ -14,6 +14,7 @@ from dotenv import load_dotenv
 
 URL = "https://api.epa.gov/easey/streaming-services/emissions/apportioned/hourly"
 OUT = Path("data/load")
+LAST_MONTH = {2026: 9}  # EPA has published 2026 through September
 KEEP = ["facilityId", "facilityName", "stateCode", "unitId", "date", "hour", "opTime", "grossLoad"]
 
 
@@ -45,10 +46,11 @@ def main() -> None:
             path = OUT / f"{p}_{y}.csv"
             if path.exists():
                 continue
-            d = pd.concat([fetch_month(p, y, m, key) for m in range(1, 13)], ignore_index=True)
+            last = LAST_MONTH.get(y, 12)
+            d = pd.concat([fetch_month(p, y, m, key) for m in range(1, last + 1)], ignore_index=True)
             d.to_csv(path, index=False)
             units = d.unitId.nunique()
-            hours = (366 if calendar.isleap(y) else 365) * 24
+            hours = 24 * sum(calendar.monthrange(y, m)[1] for m in range(1, last + 1))
             print(p, y, "units", units, "rows", len(d), "of expected", units * hours,
                   "duplicates", int(d.duplicated(["unitId", "date", "hour"]).sum()))
 
