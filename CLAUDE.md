@@ -14,6 +14,8 @@ Read `PLAN.md` before proposing or running an analysis. Put results in
 - **Done:** 3-plant pilot on 2023-2024 (see `FINDINGS.md`).
 - **Now:** stage 2, the other 15 plants on 2023-2024, with the method changes
   listed in `PLAN.md`. The user approved the downloads on 2026-12-19.
+- **Waiting:** downloads are done. Outlines are drawn
+  (`thermal_validation/outlines_stage2.py`, sheets in `data/review2/`).
 - **Gate:** the user must approve the new outlines before any load is joined to
   imagery for those 15 plants.
 - **Frozen:** pilot outlines. Never move an outline after seeing results.
