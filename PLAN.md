@@ -1,0 +1,72 @@
+# Plan (proposed 2026-12-18, awaiting approval)
+
+Question: does plant hotspot temperature minus nearby background, on clear
+Landsat 8/9 passes, track the plant's gross load in that hour?
+
+## Plants
+
+18 plants in `config/plants.csv`, chosen on 2025 load only, before looking at
+any imagery. Selection used CAMPD daily load, a 56-day hourly sample (two weeks
+each in Jan, Apr, Jul, Oct 2025), EIA-860 2025 cooling type, and scene-level
+cloud cover. They are grouped by cooling type, because waste heat leaves each
+type differently:
+
+- cooling lake (7): warm discharge water
+- coal/steam with wet tower (5): boiler house, stack, tower
+- dry-cooled combined cycle (3): large air-cooled condenser
+- wet-cooled combined cycle (3): the hard case; evaporation hides the heat
+
+Known confounders: Wolf Hollow II is 0.3 km from Wolf Hollow I (analyze as one
+site with summed load). Apex is 1.1 km from Silverhawk (keep Silverhawk out of
+Apex's target and background, and check its load as a covariate).
+
+## Data
+
+- Load: CAMPD hourly, 2023-2025, only these plants and the two neighbors.
+- Imagery: Landsat 8/9 C2 L2, small windows only: `lwir11`, `qa_pixel`, `qa`
+  (ST uncertainty), `cdist`, and optical bands for drawing masks.
+
+## Measurement
+
+1. Draw target polygons by hand from optical imagery and the EIA cooling type
+   (boiler/turbine block, condenser or tower, lake discharge), without
+   looking at load. The background is a nearby ring of similar land, or
+   for lakes, lake water far from the discharge.
+2. dT = 90th percentile of target ST minus median of background ST.
+3. Keep a pass if the background ring is >= 80% clear. Record plant pixels
+   flagged as cloud, but don't drop the pass for them.
+
+## Tests
+
+Development: 2023-2024. Locked test: 2025, scored once.
+
+1. **On/off.** Within-plant AUC of dT, off = 0 MW in the overpass hour and the
+   3 hours before. Drop passes where the plant switched in that window.
+2. **MW.** Within-plant Spearman correlation of dT with load, running hours
+   only, so it can't pass on the on/off difference alone.
+
+Controls, since sun and season move both dT and load:
+- Season-adjust dT using day of year and background temperature.
+- Compare against a season-and-weather-only model with no plant heat.
+- Placebo: the same dT on a similar-sized non-plant site nearby.
+- Shuffle load within plant and season to get the null distribution.
+- Test load averaged over the previous 3, 6 and 24 hours (lakes respond slowly).
+
+Proposed pass marks on 2025, set now: on/off works for a cooling group if its
+median plant AUC is >= 0.80 and beats both the season-only model and the
+placebo. MW works if median Spearman is >= 0.40 with a bootstrap 95% interval
+above 0. Report every plant and group, including failures.
+
+## Stages
+
+1. Pilot: 3 plants (Sooner, Higgins, New Harquahala), 2023-2024. Check the
+   pipeline and look at images. Stop and report.
+2. All 18 plants, 2023-2024. Freeze the method.
+3. Score 2025 once. Write `FINDINGS.md`.
+
+## Known limits
+
+- Passes are every 8 days (more often where paths overlap), always around
+  10-11 AM standard time, so this can't see evening peaks.
+- Daytime sun heats roofs, coal piles and pavement whether or not a plant runs.
+- With 3 to 7 plants per group, group results are suggestive, not general.

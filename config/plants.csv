@@ -1,0 +1,19 @@
+plant_id,name,state,group,lat,lon,p95_mw,switches_2025,off_at_pass_sample,passes_2023_25,clear_passes_lt20
+6095,Sooner,OK,cooling lake,36.4537,-97.0527,928,54,0.27,263,128
+6178,Coleto Creek,TX,cooling lake,28.7128,-97.2142,630,26,0.12,132,41
+2956,Seminole (2956),OK,cooling lake,34.9678,-96.7242,692,40,0.14,128,65
+3452,Lake Hubbard,TX,cooling lake,32.8364,-96.5464,687,78,0.32,263,118
+3490,Graham,TX,cooling lake,33.135,-98.6117,432,89,0.62,133,76
+3504,Stryker Creek,TX,cooling lake,31.9381,-94.9883,458,81,0.61,266,103
+3491,Handley Generating Station,TX,cooling lake,32.7278,-97.2186,426,114,0.75,130,57
+2952,Muskogee,OK,"coal/steam, wet tower",35.7617,-95.2847,876,47,0.36,148,66
+6772,Hugo,OK,"coal/steam, wet tower",34.0158,-95.3206,400,38,0.34,133,71
+6183,San Miguel,TX,"coal/steam, wet tower",28.7044,-98.4781,353,16,0.32,130,53
+6194,Tolk Station,TX,"coal/steam, wet tower",34.1847,-102.5686,901,14,0.12,129,84
+6177,Coronado Generating Station,AZ,"coal/steam, wet tower",34.5778,-109.2717,711,6,0.41,134,93
+59812,Wolf Hollow II,TX,dry-cooled CC,32.3377,-97.7346,1051,16,0.16,130,61
+55687,Walter M. Higgins III Generating Station,NV,dry-cooled CC,35.6139,-115.3561,418,4,0.57,132,97
+55514,Apex Generating Station,NV,dry-cooled CC,36.4178,-114.9622,401,26,0.59,132,97
+55463,Redbud Power Plant,OK,wet-cooled CC,35.6853,-97.2242,1108,54,0.27,263,128
+55372,New Harquahala Generating Company,AZ,wet-cooled CC,33.4759,-113.1133,532,19,0.34,263,217
+55129,Desert Basin Generating Station,AZ,wet-cooled CC,32.9042,-111.7889,552,61,0.5,263,195
