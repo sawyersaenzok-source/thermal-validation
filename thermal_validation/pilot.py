@@ -50,7 +50,7 @@ def state(load4) -> str:
 
 def season_design(d: pd.DataFrame) -> np.ndarray:
     """Intercept, annual cycle, background temperature, orbit path: no plant information."""
-    w = 2 * np.pi * d.when.dt.dayofyear / 365.25
+    w = 2 * np.pi * d.when.dt.day_of_year / 365.25
     cols = [np.ones(len(d)), np.sin(w), np.cos(w), (d.bg_k - d.bg_k.mean()) / d.bg_k.std()]
     cols += [(d.path == p).astype(float) for p in sorted(d.path.unique())[1:]]
     return np.column_stack(cols).astype(float)

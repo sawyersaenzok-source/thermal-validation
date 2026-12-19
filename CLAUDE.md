@@ -11,11 +11,11 @@ Read `PLAN.md` before proposing or running an analysis. Put results in
 
 ## Status
 
-Plan approved 2026-12-18 (plants, Planetary Computer, pass marks, 3-plant
-pilot). Pilot load and imagery for 2023-2024 are downloaded. Outlines approved
-checking the outlines in `data/review/`; do not join load to imagery or compute
-any result until they approve them.** Don't download the other 15 plants or any
-2025 data before the pilot is reported.
+Plan approved 2026-12-18. The 3-plant pilot on 2023-2024 is done; see
+`FINDINGS.md`. Pilot outlines in `thermal_validation/outlines.py` were approved
+2026-12-19 and are frozen: don't move them after seeing results. Don't download
+the other 15 plants until the user approves stage 2. **2025 is the locked test:
+don't download its imagery or score it until the method is frozen.**
 
 ## Domain rules (easy to get wrong)
 
@@ -55,3 +55,4 @@ pytest
 - `python -m thermal_validation.campd 2023 2024 -- <ids>` downloads hourly load.
 - `python -m thermal_validation.imagery <start> <end> -- <ids>` downloads cropped scenes.
 - `python -m thermal_validation.outlines` redraws the review images.
+- `python -m thermal_validation.pilot` runs the pilot; `pilot_diagnostics` runs the follow-ups.
