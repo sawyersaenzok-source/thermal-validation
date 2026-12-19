@@ -156,3 +156,27 @@ confirmed result. Rules written before running it:
 - **Visible plume:** a connected patch of at least 0.1 km2, within 4 km of the plant,
   averaging at least 1.0 C above the median. Tidal flats and shallow ponds can pass
   this by accident, so each hit is also judged by eye.
+
+## 2.3 China index: PROPOSAL, not approved, nothing downloaded
+
+Work in gates. Each must pass before the next download.
+
+- **Gate A, plume list.** Apply the 2.2 rule to all 140 candidates using 2018-2022
+  images, then confirm by eye. Merge plants sharing a plume. Draw plume and same-water
+  background boxes without looking at any generation data.
+- **Gate B, precision (still blind to generation).** Download 2018-2022 for the
+  confirmed plants. Split them at random into two halves and correlate the halves'
+  monthly indexes, after subtracting each plant's placebo-water signal. Continue only
+  if the implied correlation of the full index with its own noise-free version is >= 0.50.
+- **Gate C, validation.** Index = capacity-weighted average of each plant's change
+  in dT from the same month a year earlier. Target = year-on-year growth in NBS
+  thermal generation. January and February are one observation, as NBS publishes
+  them. Develop on 2018-2022; lock 2023-01 to 2026-10 (about 42 observations)
+  and score once. Pass: correlation >= 0.40, 95% interval above 0, and better
+  out-of-sample error than last month's growth plus weather.
+- **Gate D, market test, only if C passes.** Use only scenes that would have been
+  published by the day before the release. Free analyst consensus for thermal
+  generation was not found, so surprise = first-printed growth minus a forecast
+  fixed beforehand. Test (1) index vs. surprise, (2) price move from
+  the close before to the close after vs. surprise, (3) the same move vs. index. Coal miners'
+  shares are measured net of their local stock index.

@@ -1,5 +1,39 @@
 # Findings
 
+## 4. Phase 2 scoping (EXPLORATORY, 2026-12-19)
+
+### Monthly activity at the 7 US lake plants, 2023-01 to 2026-09
+Within-plant correlation with EPA monthly generation.
+
+| Usable passes in month | Months | Satellite | Perfect sensor, same passes |
+|---|---|---|---|
+| 1 | 81 | 0.34 | 0.53 |
+| 2 | 77 | 0.51 | 0.55 |
+| 3 | 62 | 0.74 | 0.86 |
+| 4 or more | 64 | 0.75 | 0.82 |
+
+- All months with a pass: 0.52 (0.41-0.64). Placebo 0.16. 31 of 315 months had none.
+- Random draws from months with 4+ passes: 0.47, 0.59, 0.67, 0.72 for 1-4 passes.
+  About **4 passes** reach the 0.70 "usable" mark.
+- Much of this is season. The plant's usual level for that calendar month scores 0.65
+  alone. Season-adjusted dT scores 0.31 and would need about 17 passes (extrapolated).
+- dT does add to calendar month plus last month: R2 0.54 to 0.63 (gain 0.04-0.16).
+- 7-plant index: 0.60 in level, 0.43 year on year (33 months); calendar alone 0.83.
+
+### China
+- Tracker (open KAPSARC mirror of GEM, CC BY 4.0): 432 operating plants of 1 GW or
+  more, 815 GW. It has no cooling field. 140 plants (313 GW) have big water within
+  2 km: candidates, not confirmed once-through.
+- Random sample of 12: **8 pass the numeric rule.** By eye, 5 are clear (Shanwei,
+  Xisaishan, Shidongkou, Ninghai, Dagang), Baoshan shares Shidongkou's warm shore,
+  and Zhuhai and Meizhou Wan are doubtful. 4 show none. Clear share 5/12 (95%
+  roughly 15-72%), so about 58 of 140 plants, very uncertain.
+- Clear passes: median 1.2 a month (scenes under 20% cloud; this count matched
+  actual usable passes at the US plants). Guangdong 0.6, Zhejiang 1.0, Jiangsu 1.3.
+- Precision estimate for 58 plants at 1.2 passes: year-on-year noise of 6-10 points
+  of capacity factor, against real year-on-year swings of about 2-4. Assumes US
+  noise carries over.
+
 ## 3. Locked test: 2025-01 to 2026-09 (scored once, 2026-12-19)
 
 Method frozen and pushed in commit `1265c7c` before any test data was downloaded.
