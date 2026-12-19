@@ -145,3 +145,14 @@ confirmed result. Rules written before running it:
   last month's generation. A signal has to add to these.
 - **Fleet:** average the plants' scaled estimates into one monthly index and compare
   it with their average scaled generation.
+
+## 2.2 China scoping sample (rule fixed before viewing any image)
+
+- Candidates: coal plants of 1 GW or more, operating in the tracker, with at least
+  0.5 km2 of permanent water (JRC occurrence >= 75%) within 2 km: 140 plants.
+- Sample: 12 drawn at random (seed 0), 8 least cloudy Tier 1 scenes each, 2023-2025.
+- Water pixels at least 90 m from land only, to avoid mixed pixels. Anomaly = mean over scenes of
+  pixel temperature minus that scene's median water temperature.
+- **Visible plume:** a connected patch of at least 0.1 km2, within 4 km of the plant,
+  averaging at least 1.0 C above the median. Tidal flats and shallow ponds can pass
+  this by accident, so each hit is also judged by eye.
