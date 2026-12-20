@@ -1,5 +1,83 @@
 # Findings
 
+## 7. Saudi crude burn: scoping (2026-12-19, metadata and web only)
+**Feasible on images, weak on the link.** Skies are clear and the answer key is free, but a plume
+shows output, not fuel; much crude is burned inland; and season plus last month's figure already
+explain most of crude burn. No satellite images were downloaded. Proposal: `PLAN.md` 2.12.
+
+**Opened:** Saudi JODI crude direct use and fuel oil demand, 2009-2022 only (KAPSARC copy).
+**Already seen by accident:** news summaries quoted direct burn for February-May and August 2026, May 2025 and
+summer 2025 averages. Those months can't be called unseen.
+
+### 1. Answer key (JODI)
+- Crude: primary table, flow `DIRECUSE`, product `CRUDEOIL`. Monthly, free, no gaps in 2009-2022; zero or
+  empty before 2009. "Direct use" isn't only power. All 2009-2022 months are coded "not assessed".
+- Fuel oil: secondary table, `RESFUEL`, `TOTDEMO`. Same span, but it is all demand, including ships and
+  industry. No flow isolates power plants.
+- **Lag:** month M appears about the 20th of M+2, noon London. Next: Monday, December 21, 2026 (October data).
+- **First releases:** JODI overwrites its files and no archive was found. The Wayback Machine has 2014-2015
+  files, then per-year files only from October 2026. Monthly news reports quote the headline first figure, so a
+  partial history could be typed by hand. Otherwise, save our own copy from December 21 on. Revision size: unknown.
+
+### 2. Plants (coastal, 1 GW or more)
+| Site | About GW | Fuel reported | Desalination on site | Cooling |
+|---|---|---|---|---|
+| Shoaiba | 5.6 + 1.4 at the water plants | crude; heavy fuel oil as backup | yes, large | once-through, confirmed |
+| Rabigh (several plants) | 6-9 | oil steam, plus a 2.1 GW gas unit; 2.8 GW nearing gas conversion | yes | likely |
+| Jeddah South | 2.6-2.9 | crude (GEM) or fuel oil (trade reports) | no, not found | likely |
+| Shuqaiq (steam + IWPP) | 2.6 + 0.85 | IWPP heavy crude; steam plant oil, type disputed | yes | likely |
+| Yanbu 3 + Yanbu 2 | 2.5-3.1 + 0.8 | oil; one list says gas | yes | Yanbu 3 open seawater, confirmed |
+| Yanbu 1 | 1.2 | oil | yes | likely |
+| Jazan IGCC | 3.6-3.8 | refinery residue, not crude | no, not found | unknown |
+| Ghazlan, Qurayyah, Jubail, Ras Al-Khair | 2.4-10 each site | mainly gas | Jubail, Ras Al-Khair | unknown |
+
+- So 5-6 oil sites, all on the Red Sea; the Gulf sites are gas and would serve only as controls.
+- **Inland crude burners no plume can show:** Riyadh 9, 10 and 11 and Qassim, about 10 GW listed as oil.
+- GEM's tracker needs its download form, so it wasn't used. Sources: OpenStreetMap, WRI's 2018-era database,
+  EIA, trade press. Capacities and fuels conflict between them.
+- **Fuel switching is the biggest threat.** The 22.3 GW oil-to-gas program converted 20 of Riyadh 10's
+  40 turbines in 2025; Rabigh 2 is nearly done; Jeddah South and Shuqaiq orders came in July 2026. The
+  regional war from February 28, 2026 also pushed plants between crude, fuel oil and gas.
+
+### 3. Images (scene cloud under 20%; Landsat by day)
+| Site | Clear passes a month, 2019-2021 | Same, 2022 to 2026-09 | ECOSTRESS nights a month, 2019-22 / 2023-26 |
+|---|---|---|---|
+| Shoaiba | 3.2 | 5.3 | 2.5 / 3.5 |
+| Rabigh | 1.7 | 3.1 | 3.4 / 4.1 |
+| Jeddah South | 1.7 | 2.8 | 2.8 / 3.6 |
+| Shuqaiq | 2.8 | 5.2 | 1.9 / 3.5 |
+| Yanbu (both) | 1.6-1.7 | 3.3-3.4 | 2.8 / 3.6 |
+| Jazan | 1.5 | 2.8 | 2.0 / 3.6 |
+
+- Months with no clear pass: 0-8% before 2022, 0-2% after. Far better than Zhejiang.
+- ECOSTRESS counts are before any cloud or location check; in Zhejiang only a small share survived.
+
+### 4. What the satellite must beat (crude, thousand barrels a day)
+Each month forecast using earlier months only. Own calculation; temperature is NASA POWER, five cities, base 22 C.
+No published regression was found.
+
+| Model | R2 2014-2022 | Typical miss | R2 2019-2022 | Typical miss |
+|---|---|---|---|---|
+| Cooling degree days | 0.65 | 98 | 0.48 | 98 |
+| Month of year | 0.66 | 97 | 0.54 | 92 |
+| Season + temperature + value 2 months back | 0.71 | 89 | 0.61 | 85 |
+| **Same, with last month's value (eve of release)** | **0.79** | **75** | **0.73** | **70** |
+
+- Temperature explains 75% in sample, but mostly the seasons: year-on-year changes in temperature explain only 13%
+  of year-on-year changes in crude burn. So there is something left to measure.
+- With the season removed, crude and fuel oil move oppositely (-0.37): plants swap one for the other.
+  A plume looks the same either way. Temperature explains 7% of fuel oil demand.
+
+### 5. Market link
+- EIA Brent spot (`RBRTE`) is free and daily, updated about weekly. JODI lands at noon London, within the trading day.
+- No study was found isolating Brent's reaction to JODI. A 70 thousand barrel surprise is under 0.1% of world
+  demand, and the release also carries Saudi exports and output, which matter more. Expect no detectable effect:
+  45 releases can only show a correlation of about 0.4 or more.
+- Reproduce: `saudi_benchmark`, `saudi_coverage`.
+
+### Verdict
+Worth a free paper check (Gate 0), not yet worth images.
+
 ## 6. China plant test (2.8)
 
 ### Gate 0: US rehearsal, Landsat day + ECOSTRESS night by quarter (EXPLORATORY, 2026-12-19)

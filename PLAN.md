@@ -665,3 +665,30 @@ the thermal and cloud layers.
 - USGS data portals are down Monday 2026-12-21, about 7:00 AM to 2:00 PM Central.
 - A passkey is optional. Not confirmed: the exact token menu, and whether step 3 is needed
   for manual downloads through EarthExplorer, which is the fallback if approval is late.
+
+## 2.12 Saudi crude burn. PROPOSAL, not approved, nothing downloaded
+**Question:** do plumes at Saudi Red Sea oil plants add to what season, temperature and last month's figure
+already say about monthly crude burn? Scoping: `FINDINGS.md` 7.
+
+| Gate | Work | Continue only if |
+|---|---|---|
+| 0. Paper, free | Settle fuel, cooling and unit dates per site from GEM (the user fills in its form) and project documents; estimate what share of crude is burned on the coast | at least 4 once-through sites of 1 GW or more burn mainly **crude**, and they hold at least 40% of crude-burning capacity |
+| 1. Plumes, about 0.2 GB | 12 clear Landsat scenes a site, 2019-2022; same blind rule and drawing method as 2.8 | at least 4 sites show a plume |
+| 2. Development, about 0.5 GB | All Landsat and ECOSTRESS 2019-2022 (48 months); outlines frozen first | the index correlates at least 0.35 with the benchmark's misses, beats placebo, and 75% of months are usable |
+| 3. Locked, once | 2023-01 to 2025-12 (36 months) | see marks |
+| 4. Market | Brent on release days; rules written only after Gate 3 passes | - |
+
+- **Benchmark:** season + temperature + JODI values already published, fitted on earlier months only.
+  Two versions: at month end (value 2 months back) and the eve of release (last month's value). The main
+  test is month end, where a satellite has about a 7-week lead.
+- **Gate 3 marks:** pass = the index cuts the benchmark's error by at least 10%, its correlation with the misses has
+  a 95% interval above 0 (blocks of 3 months), and it beats placebo. Fail = no error cut, or placebo does as
+  well. Otherwise undecided. 36 months give an 80% chance of detecting a true correlation of about 0.45.
+- **Main target:** crude direct use. Secondary, can't rescue it: crude plus fuel oil demand.
+- **2026 is left out of the main test** (war, fuel switching, some values already seen) and reported separately.
+- **Conversions:** a site leaves the index from the month its gas conversion starts; dates fixed at Gate 0.
+- **Desalination:** steam sent to water plants changes the plume without changing fuel burn. Flag those sites and
+  report the index without them.
+- **Limits:** today's JODI file holds revised values, so the test isn't what a reader would have known
+  on the day. Inland crude plants are invisible.
+- **Free now:** save JODI's file on each release date from December 21, 2026 to build first-release history.
