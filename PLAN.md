@@ -306,6 +306,12 @@ night alone on the same plant-quarters, the placebo, and the interval on the dif
 - **Plume:** the 2.2 rule (at least 0.1 km2 of connected water, within 4 km, averaging 1.0 C
   or more above the scene's water median). It must also appear in at least two thirds
   of scenes, including some in each half-year, since tides move plumes.
+- Details fixed before download: one satellite path and row per plant; the 12 clearest by
+  scene cloud score, with at least 4 each from April-September and October-March. Water
+  is at least 90 m from land. The patch comes from the average over scenes; a scene counts as
+  showing it if the patch averages 1.0 C or more above that scene's water median, and is
+  only counted if 80% of the patch is clear. At least 6 countable scenes are needed.
+- Changsha is included as a check on its earlier rejection.
 - Then judge by eye. Drop a plant if another plant or factory could be heating the same
   water, or if its published line covers only part of what heats the plume.
 - Draw target, same-water background and placebo water. Target: at least 10 ECOSTRESS pixels,

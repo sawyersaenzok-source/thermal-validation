@@ -1,5 +1,21 @@
 # Findings
 
+## 6. China plant test (2.8)
+
+### Gate 0: US rehearsal, Landsat day + ECOSTRESS night by quarter (EXPLORATORY, 2026-12-19)
+**Passed, narrowly on year-on-year change.** 105 plant-quarters, 77 year-on-year pairs.
+
+| | Median passes | Level (mark 0.64) | Year on year (mark 0.51) |
+|---|---|---|---|
+| **Combined** | 13 | **0.69** (0.45-0.82) | **0.53** (0.21-0.70) |
+| Landsat alone | 6 | 0.64 | 0.51 |
+| ECOSTRESS night alone | 7 | 0.47 | 0.22 |
+| Placebo water, combined | | 0.14 | 0.03 |
+
+- The gain over Landsat alone is small and uncertain: level -0.10 to 0.18, year on year
+  -0.22 to 0.18. ECOSTRESS mainly helps by filling quarters with few Landsat passes.
+- Rules fixed before running. Reproduce: `python -m thermal_validation.gate0`.
+
 ## 5. Phase 2: ECOSTRESS, quarterly totals, listed companies (EXPLORATORY, 2026-12-19)
 
 ### ECOSTRESS at the 7 US lake plants, 2023-01 to 2026-09
