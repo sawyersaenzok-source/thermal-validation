@@ -183,7 +183,7 @@ def growth(d: pd.DataFrame) -> pd.DataFrame:
     """Log change on a year earlier, generation per hour, for Zhejiang and the sum of all provinces."""
     out = {}
     names = d.Province.astype(str)
-    whole = names.str.lower().isin(["china", "national", "total"])
+    whole = names.str.startswith("China")
     for fuel, tag in (("Fossil", "fossil"), ("Coal", "coal")):
         f = d[d["Electricity source"] == fuel]
         for lab, g in ((tag, f[names[f.index] == "Zhejiang"]), (f"{tag}_national", f[~whole[f.index]])):
