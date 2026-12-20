@@ -337,6 +337,30 @@ only 46% of clear looks. Only the flags were examined to choose this, not temper
   plant does not count.** A warm strip along the whole shore is not an outflow.
 - Rerun once. Fewer than 4 qualify: the China plant test stops for good.
 
+### Blind checks for the four plants (approved 2026-12-19, written before outlining or night download)
+Plants: Laizhou, Qingdao, Binhai, Changsha. No generation data is opened.
+
+**Outlines**, from the Gate A Landsat average only, before any ECOSTRESS image is viewed:
+- Target: inside the Gate A patch, the connected area at or above half of the patch's 95th
+  percentile warmth, never below 1.0 C. If that holds fewer than 10 ECOSTRESS pixels
+  (0.049 km2), use the whole patch. One rule for all four, no hand adjustment.
+- Background: same fixed water area, 2 to 6 km from the target's edge, where the average is
+  within 0.5 C of the water median.
+- Placebo: same size as the target, from the background area, choosing water about as far from
+  land as the target and at least 2 km from it. It is removed from the background.
+
+**Night check**, ECOSTRESS v002, 2019-2022, sun below the horizon, not obstructed, location flag
+Best or Good, 80% cloud rule on target and background, one pass per orbit:
+- A night shows the plume if the target's mean is 1.0 C or more above the background median.
+- Passes if at least 6 nights are usable, at least two thirds show it, with at least one in
+  each half-year, and the median target excess beats the placebo's.
+- If it fails, or has under 6 usable nights, that plant loses its ECOSTRESS part (as above).
+- Also report usable passes per quarter, Landsat and night together. A plant that can't
+  reach 3 passes in most quarters isn't testable, whatever its plume looks like.
+
+**Unit dates** from public records, using the constant-capacity rule above. Gas units on the
+same site count, because they may use the same cooling water.
+
 ### Combined estimate
 - Landsat 8/9 by day plus ECOSTRESS v002 by night (sun below the horizon, location flag Best
   or Good, not obstructed). ECOSTRESS by day is left out: it barely beat season in 2.6.
