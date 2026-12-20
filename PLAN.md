@@ -240,7 +240,7 @@ Replaces the 2.3 index, which stays on hold: clear passes fall short of 3 a mont
 - Fleet: capacity-weighted 7-plant sum against a capacity-weighted dT index, as a stand-in
   for a company total.
 
-## 2.8 China plant test. PROPOSAL, not approved, nothing downloaded
+## 2.8 China plant test. Gates 0 and A approved 2026-12-19; stop for review after A
 
 **Question:** do satellite estimates track the quarterly generation that Huadian Power
 International and Shanghai Electric Power publish for named plants?
@@ -255,9 +255,36 @@ International and Shanghai Electric Power publish for named plants?
 | Wujing (Shanghai Electric) | 0.5 km from Wujing-2 |
 | Waigaoqiao (Shanghai Electric) | its line covers only part of a 5.2 GW site |
 
-**Split.** Develop on 2019-2022. Lock 2023Q1 to 2026Q4 and score once. 2026Q4 isn't
-published until about January-February 2027, so estimates for it can be frozen first: the
+**Split.** Develop on 2019-2022. Lock 2023Q1 to 2026Q3 and score once. 2026Q4 isn't
+published until about January-February 2027, so it becomes a separate live forecast: the
 only fully unseen quarter.
+
+### Schedule
+| When | What |
+|---|---|
+| From 2026-12-19 | Gate 0, then Gate A. **Stop: the user checks every candidate's plume images.** |
+| Next few days, if approved | Gate B, freeze and push the method, then Gate C (2023Q1 to 2026Q3, once) |
+| Early January 2027 | Download October-December passes, frozen method, no tuning |
+| **By January 10, 2027 (US time)** | Compute, freeze and **push** 2026Q4 estimates, with the list of scenes used |
+| About January 11-21 | Shanghai Electric publishes 2026 Q4 |
+| About January 19 - February 8 | Huadian publishes 2026 Q4 |
+
+January 10, not 11: filings are posted the evening before the listing date, and the earliest
+listing date so far is January 12. Evening of January 11 in China is that morning in the US.
+
+Delays measured 2026-12-19 from catalogs, scenes since mid-August near the candidates:
+
+| Source | Median | 90% within | Slowest | For a January 10 freeze |
+|---|---|---|---|---|
+| Landsat from USGS | 5 days | 11 days | 14 days | nearly all of December |
+| Landsat from Planetary Computer (used so far) | 12.5 days | 24 days | 67 days | **loses much of December** |
+| ECOSTRESS v002 | 1.3 days | 4 days | 5 days | all of December |
+| ECOSTRESS location-flag file | reached December 6 | | about 2 weeks behind | **would drop late December nights** |
+
+- Before January: get late-December Landsat from USGS (needs a free login), and read
+  location flags from each scene's own L1B file. Test both on November scenes.
+- Scenes that arrive after the freeze are not added. The forecast is made whatever Gate C
+  says, reported separately, and can't change Gate C's verdict.
 
 **Already seen, so the lock is not perfectly clean:** while scoping on 2026-12-19, plant
 figures were displayed for Huadian (2025Q3 and 2025 Jan-Sep in full, a few lines of 2026Q1
@@ -267,6 +294,11 @@ plus company totals. None was compared with imagery. Hence the numeric rules bel
 ### Gate 0: US rehearsal, data already on disk (exploratory)
 Run the combined estimate below on the 7 US lake plants by quarter. Continue only if it
 scores at least as well as Landsat alone (0.64 level, 0.51 year on year).
+
+Details fixed before running: z-scores use each plant and sensor's 2023-2024 passes; score
+all of 2023Q1-2026Q3; at least 3 passes a quarter; both numbers must be met. Because
+the 3-pass rule could flatter the combination, also report Landsat alone and ECOSTRESS
+night alone on the same plant-quarters, the placebo, and the interval on the difference.
 
 ### Gate A: plumes, blind to generation
 - No generation table is opened until plant list, outlines and code are committed.
@@ -310,14 +342,14 @@ best covered. Report how many quarters are lost.
 - Set only the season adjustment here. Continue if the pooled within-plant correlation is
   at least 0.40 and above placebo water. Then freeze and push the code.
 
-### Gate C: locked test, 2023Q1 to 2026Q4, scored once
+### Gate C: locked test, 2023Q1 to 2026Q3, scored once
 1. **Main:** pooled within-plant correlation of year-on-year changes >= 0.40, 95% interval
    above 0 (resampling quarters), and above placebo water. US lakes scored 0.51.
 2. **Adds information:** lower out-of-sample error than the plant's same-quarter average plus
    its last published quarter, with weights fitted on 2019-2022.
 3. Also report level correlation, each plant, each company and dropped quarters.
 
-"Works" needs 1 and 2. With 4-6 plants and 16 quarters sharing the same weather and
+"Works" needs 1 and 2. With 4-6 plants and 15 quarters sharing the same weather and
 demand, only a strong signal will pass; a miss could mean "undecided", not "disproven".
 
 Download size: Gate A about 200 MB; all gates roughly 2-3 GB, nearly all of it Landsat.
