@@ -128,6 +128,45 @@ measurement. Allowing up to 50% cloud, the most generous case, gives Qingdao 13 
 - Chenjiagang and Wushashan started in 2022, between the development and locked periods, so their
   waste heat per MWh may be lower in the test period.
 
+### Plan B Gate 1: plumes in Jiangsu and Zhejiang (2026-12-19)
+**Zhejiang continues. Jiangsu stops.** Awaiting the user's check of the images. No generation data or
+Ember values were opened. Amendment committed in `56f37f5`, before the download.
+
+| Province | Sites passing | Capacity | Share of coal | Needed |
+|---|---|---|---|---|
+| Zhejiang | 6 | 22.6 GW | **50%** | 5 sites, 25% |
+| Jiangsu | 4 (5 plants) | 9.1 GW | **12%** | 5 sites, 25% |
+
+| Passing site | GW | Plume dates | By eye |
+|---|---|---|---|
+| Yueqing | 4.5 | 8 of 10 | clear |
+| Yuhuan | 4.2 | 8 of 10 | clear |
+| Ninghai | 4.4 | 9 of 10 | clear, switches sides |
+| Wushashan | 2.4 | 9 of 10 | clear |
+| Liuheng | 2.0 | 11 of 11 | clear, strongest |
+| Beilun | 5.1 | 8 of 12 | **weakest**: just passes, on a busy industrial shore |
+| Binhai | 2.0 | 10 of 10 | clear |
+| Lusigang | 2.6 | 7 of 7 | clear |
+| Taicanggang + Guohua Taicang | 2.6 | 9 of 9 | clear, also shared with a paper mill's coal plant |
+| Huaneng Taicang | 1.9 | 8 of 8 | clear but thin |
+
+- **Bug found after the first scoring.** The bank strip included ponds and reservoirs, against the
+  same-water rule. Fixed without changing any threshold, and scored again. One result changed:
+  Huaneng Taicang, fail to pass. Neither province's verdict changed. The first output is kept in
+  `data/china/plan_b_first*`.
+- **The river rule kept only 4.5 GW, 6% of Jiangsu's coal**, all of it near the river mouth at Taicang. None
+  of the 9 plants typed "river" passed; Yangtze strips above Jiangyin were 200-700 m and faint.
+  Counting area alone, without the date check, would have kept 35%.
+- **Near misses:** Changshu 1 and 2 (3 km strip) and Ligang (1.4 km) show a plume on 5 of 5 countable dates
+  but need 6. They look real. Adding them would give Jiangsu 6 sites and 24.3%, still short.
+- Jiaxing (5.0 GW) showed a plume on 6 of 12 dates, sometimes outside the target.
+- Without Beilun, Zhejiang still qualifies: 5 sites, 39%.
+- One Sheyanggang image failed to download; it was judged on 11.
+- Images: `data/china/plan_b/`. Reproduce: `plan_b score`, then `plan_b_sheets`.
+
+**What one province means:** 12 development and 15 locked quarters. At 15 points, a correlation must
+be about 0.5 or more to be told from zero, so the real bar is higher than 0.40.
+
 ## 5. Phase 2: ECOSTRESS, quarterly totals, listed companies (EXPLORATORY, 2026-12-19)
 
 ### ECOSTRESS at the 7 US lake plants, 2023-01 to 2026-09
