@@ -188,6 +188,51 @@ are needed.** No Ember value was opened. Rules `3bfa92f` and code `b0f09a8` came
 - Placebo comparison on year-on-year changes: 0 of 12 usable as written.
 - Reproduce: `zhejiang_index passes`, `night`, `coverage`.
 
+### Plan B, Zhejiang: Gate 2 says STOP (2026-12-19)
+**Correlation 0.12 against a mark of 0.40, so plan B ends here. Gate 3 won't run.** Run once, after
+amendment 3 and the Ember file hash were pushed. Ember values from 2023 on remain unopened.
+
+| Check | Result | Needed |
+|---|---|---|
+| Correlation, year-on-year | 0.12 (block interval -0.45 to 0.59) | at least 0.40 |
+| Placebo | 0.03 | below the main index: met |
+| Usable quarters | 10 of 12 | at least 9: met |
+
+- This is "not shown", not "shown absent": 10 quarters can't separate 0 from about 0.6.
+- Looked at afterwards, can't change the result: without Beilun 0.42 (8 quarters); steam version 0.45
+  (9 quarters). Both use fewer, different quarters, and both were named in advance as unable to rescue it.
+- Likely cause: noise. 82% of the variance in single-pass z-scores is between passes of the same site
+  in the same quarter, and a year-on-year pair rests on 14-41 passes across all sites and both quarters.
+- National fossil growth alone correlates 0.88 with Zhejiang's in the 12 quarters, so even a working
+  index would have had little left to add.
+- The outfall check for new units was only needed for Gate 3, so it was not done.
+
+### Scoping a pooled test: Fujian, Shandong, Hebei (2026-12-19, metadata only)
+**Only Fujian has enough coastal coal. Pooling these three doesn't fix the 15-quarter problem.**
+No images or generation values opened for this.
+
+| | Fujian | Shandong | Hebei |
+|---|---|---|---|
+| Coastal plants of 1 GW or more | 11 | 8 | 4 |
+| Their capacity, GW | 25.5 | 16.1 | 8.0 |
+| Share of provincial coal capacity | 86% | 16% | 17% |
+| Expected usable passes per site-quarter, 2019-2021 | 1.7-3.8 | 2.5-5.1 | 2.6-5.3 |
+| Same, 2022 to 2026Q3 | 3.3-7.1 | 4.6-9.9 | 5.3-11.5 |
+| Leanest quarter of the year, 2022 on | Q2, 3.8 | Q3, 4.9 | Q2, 6.4 |
+| Heating season | none | about mid-November to March 20 or April 5 | about mid-November to mid-March (not looked up) |
+
+- Passes are catalog cloud scores times Zhejiang's 2019-2022 usable rates, so rough outside Zhejiang.
+- Shares are upper limits: no outlines, plumes or cooling types were checked. Some plants may use towers
+  (Cangdong, Caofeidian and Qinhuangdao-2 unconfirmed). Wangtan is reported as once-through seawater.
+- Shandong's 8 include Nanshan Donghai, a smelter's own plant. Qingdao and Huangdao supply city heat.
+  In heating months part of the waste heat goes to homes, so output can rise while the plume shrinks.
+- Fujian's issue is steam sold to industry (Meizhou Wan, Hongshan), not winter heating, plus 3.9 GW being
+  built or permitted at Jiangyin, Kemen and Songyu in the tracker, which is itself dated.
+- Luoyuan Bay's plume is modeled to merge with Kemen's, so some of the 11 sites aren't independent.
+- **Power:** a true correlation of 0.5 needs about 30 independent quarters for an 80% chance of
+  detection. Fujian alone gives 15. Provinces share national swings, so extra provinces add less than
+  15 each, and Shandong and Hebei cover too little of their coal to represent it.
+
 ## 5. Phase 2: ECOSTRESS, quarterly totals, listed companies (EXPLORATORY, 2026-12-19)
 
 ### ECOSTRESS at the 7 US lake plants, 2023-01 to 2026-09
