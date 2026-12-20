@@ -167,6 +167,27 @@ Ember values were opened. Amendment committed in `56f37f5`, before the download.
 **What one province means:** 12 development and 15 locked quarters. At 15 points, a correlation must
 be about 0.5 or more to be told from zero, so the real bar is higher than 0.40.
 
+### Plan B, Zhejiang: night check and coverage, 2019-2022 (2026-12-19)
+**As written, the method can't pass Gate 2: only 1 of 12 development quarters is usable, and 9
+are needed.** No Ember value was opened. Rules `3bfa92f` and code `b0f09a8` came first.
+
+- **Night data is out at all six sites.** Only 2-6 usable nights each in four years. Ninghai,
+  Wushashan and Liuheng showed the plume on every usable night (3, 3, 2), but the rule needs 6.
+  Yuhuan, the one site with 6, showed it on 2. The index is Landsat by day only.
+- **Cause: cloud, not a code fault.** 206 of 547 Landsat passes were usable (23-59 per site); most of the
+  rest were cloudy over both target and background. One Landsat 8 site-quarter often has a
+  single clear pass, and the rule needs 2, at 4 sites, in both quarters compared.
+
+| Minimum passes per site-quarter | Development quarters usable (of 12) | Locked quarters expected usable (of 15) |
+|---|---|---|
+| 2 (as written) | 1 | about 12 (9 to 14) |
+| 1 | 10 | about 15 (13 to 15) |
+
+- The locked estimate uses catalog cloud scores and 2019-2022 usable rates; no locked image was
+  opened. It is better because Landsat 9 doubled the passes from 2022.
+- Placebo comparison on year-on-year changes: 0 of 12 usable as written.
+- Reproduce: `zhejiang_index passes`, `night`, `coverage`.
+
 ## 5. Phase 2: ECOSTRESS, quarterly totals, listed companies (EXPLORATORY, 2026-12-19)
 
 ### ECOSTRESS at the 7 US lake plants, 2023-01 to 2026-09
