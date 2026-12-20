@@ -61,6 +61,40 @@ run once, after seeing the first images but with no generation data. Awaiting th
 - Images: `data/china/gate_a_amended/`. Reproduce: `china_gate_a rescore` (refuses a second run),
   then `china_gate_a_sheets amended`.
 
+### Blind checks on the four plants (2026-12-19)
+**Fewer than 4 plants survive, so the China plant test stops under its own rule.** No
+generation data was opened. Rules `fe38259`, outlines `0d492e2`, both before any night image.
+
+| Plant | Usable nights | Plume shown | Median excess (placebo) | Night check | Quarters of 2019-2022 with 3+ passes |
+|---|---|---|---|---|---|
+| Laizhou | 34 | 26 | +2.5 C (0.0) | **pass** | 12 of 16 with nights |
+| Qingdao | 48 | 23 | +0.8 C (+0.3) | fail | 7 of 16, Landsat only |
+| Binhai | 25 | 13 | +1.2 C (-0.1) | fail | 14 of 16, Landsat only |
+| Changsha | 5 | 3 | +2.0 C (0.0) | fail (too few) | 5 of 16, Landsat only |
+
+Pass counts assume Landsat scenes under 20% cloud are usable. That is a stand-in, not a
+measurement. Allowing up to 50% cloud, the most generous case, gives Qingdao 13 and Changsha 9.
+
+**Unit dates** (news reports and an environment notice; the tracker's wiki blocked reading)
+
+| Plant | What changed | Usable series |
+|---|---|---|
+| Laizhou | Units 3 and 4 passed trial runs in August and about November 2019 | from 2020Q2 |
+| Qingdao | Two 505 MW gas units on the same site: 2023-12-25 and 2024-06-01. Whether they share the outfall is unknown | to 2023Q3, then new from 2024Q4 |
+| Binhai | First two units 2017. **Guoxin's separate plant was built directly west**: its unit 3 started 2024-12-11, unit 4 planned for 2025. Binhai's own units 5 and 6 started July and August 2026 | to 2024Q3 |
+| Changsha | Both units since 2007, no later change found | all |
+
+- **Binhai is out:** another owner's 2 GW may be heating the same water for 8 of the 15 locked
+  quarters. Its outfall location was not found, but the rule is "could be". This alone
+  leaves 3, whatever cloud cutoff is used.
+- **Changsha is nearly out too:** few clear passes. On 2020-01-06 the warm water also
+  stretched far upstream, so that night's heat was not only the plant.
+- **Qingdao, Binhai at night:** real outflows on some nights, nothing on others. The plume
+  may move, or the plant may have been running low. That can't be told apart blind.
+- The tracker copy puts "Yancheng Binhai Port" near Jiangyin. That entry appears to be Guoxin
+  Jingjiang, mislabeled; the position fits Jingjiang.
+- Images: `data/china/blind/`. Reproduce: `china_blind nights`, then `china_blind_sheets`.
+
 ### Plan B scoping: provincial generation as the answer key (metadata only)
 - **Free data exists:** Ember's China file has monthly generation for every province by fuel,
   complete for all 5 provinces from 2016-01 to 2026-11, 6 MB, updated 2026-12-18. Only its

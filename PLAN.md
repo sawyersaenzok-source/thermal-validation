@@ -240,7 +240,7 @@ Replaces the 2.3 index, which stays on hold: clear passes fall short of 3 a mont
 - Fleet: capacity-weighted 7-plant sum against a capacity-weighted dT index, as a stand-in
   for a company total.
 
-## 2.8 China plant test. Gates 0 and A approved 2026-12-19; stop for review after A
+## 2.8 China plant test. STOPPED 2026-12-19 at the blind checks: fewer than 4 plants left
 
 **Question:** do satellite estimates track the quarterly generation that Huadian Power
 International and Shanghai Electric Power publish for named plants?
@@ -445,22 +445,73 @@ Paper research only: no trading, no orders, no live signals.
 - Huadian's two share lines are one event, not two.
 - Prices come from an unofficial free feed (Yahoo). Check dividends and trading halts.
 
-## 2.10 Plan B: provincial answer key. SCOPED ONLY, not approved
+## 2.10 Plan B: provincial test. Own track. RULES LOCKED 2026-12-19, nothing downloaded or opened
 
-Use if 2.8 stops. Scoping numbers are in FINDINGS.md section 6.
+**Question:** do satellite estimates of big waterside plants track a province's fossil
+generation? Provinces: **Jiangsu and Zhejiang**. Others only as a new, separately written test.
 
-- **Answer key:** Ember's free monthly provincial file. Use fossil generation, not coal, because
-  the coal and gas split is estimated. Treat January and February as one period.
-- **Gains:** plants sharing a plume can be used, since the province total covers them all, so
-  Waigaoqiao and Haimen come back. About 130 months per province instead of quarters.
-- **Problems:** gas plants are in the total but not in our plumes; plants without plumes may
-  behave differently; and at about 1 clear pass a month per plant, single months will be
-  noisy. The national version (2.3) was shelved for that reason.
-- **Order if approved:** Jiangsu and Zhejiang first (good coverage, many plants). Then Shanghai
-  (only 6 plants) and Guangdong (cloudy). Skip Shandong (plumes cover about 10% of its coal).
-- Same protections: plumes confirmed blind, 2019-2022 to develop, 2023 on locked, quarterly as
-  the main test and monthly as secondary, and the Ember file stays unopened until the method
-  is committed.
+### Answer key
+- Ember's free monthly provincial file, series **Fossil**, divided by hours in the quarter. Not
+  coal, because the coal and gas split is estimated. Coal is reported as a secondary number.
+- It is an estimate built on NBS data, not raw statistics, and it gets revised. Save one copy,
+  record its date and SHA-256, and use only that copy.
+- The loader prints and returns 2019-2022 only, until Gate 3. It refuses later dates otherwise.
+- **Already seen:** only column names, provinces, fuels and dates of this file. Ember's national
+  series and some 2025-2026 figures for single plants were seen earlier (2.3, 2.8).
+
+### Split
+Develop 2019-2022. Lock 2023Q1 to 2026Q3, scored once. Year-on-year for 2023 uses 2022.
+
+### Gate 1: plumes, blind
+- Candidates: all 36 tracker plants of 1 GW or more with at least 0.5 km2 of water within 2 km
+  (23 Jiangsu, 13 Zhejiang). Same 12-scene choice, fixed water area and numeric rule as
+  the amended Gate A. The rule is not amended again.
+- **Shared plumes are allowed** if every coal plant sharing the water is in the same
+  province. Overlapping patches are one site, with capacities added.
+- By eye, drop a site only if the patch is a whole-shore strip, another kind of factory's
+  outflow, or not water. Record each reason. The user checks the images before Gate 2.
+- **A province continues with at least 5 sites holding at least 25% of its tracked coal capacity.**
+  If neither does, stop. If one does, continue with that one and say so.
+
+### Estimate
+- Outlines by the 2.8 rule, from Landsat only, committed before any other use.
+- Landsat 8/9 by day for every site. ECOSTRESS by night only at sites passing the 2.8 night
+  check on 2019-2022. Same dT, 80% cloud rule, and one observation per site per pass.
+- Each pass becomes a z-score against that site and sensor's own 2019-2022 mean and spread.
+  At least 8 passes in 2019-2022 are needed, or that site and sensor is left out.
+- Site-quarter = mean z-score, at least 2 passes. Province-quarter = average over sites weighted
+  by tracked capacity, needing at least 4 sites holding half the province's site weight.
+- New units need no new series: they are part of the province's total too.
+- Placebo: the same calculation on each site's placebo water.
+
+### Gate 2: development, 2019-2022
+- Continue if the pooled correlation of year-on-year changes is at least 0.40 and above placebo
+  (up to 12 quarters per province), and at least 75% of province-quarters are usable.
+- Allowed choices here: none, apart from fitting the weights for mark 2 below. Then freeze
+  and push code, outlines, site list and the file's SHA-256.
+
+### Gate 3: locked test, once
+1. **Main:** pooled within-province correlation of year-on-year changes >= 0.40, 95% interval
+   above 0 (resampling quarters, both provinces together), above placebo, and positive in
+   each province.
+2. **Adds information:** lower out-of-sample error than national fossil growth alone in the same
+   quarter, with weights fitted on 2019-2022. Two provinces can follow the country without
+   the satellite knowing anything local.
+3. Report only: levels, monthly (January and February joined), coal, each sensor, each
+   province, dropped quarters.
+
+"Works" needs 1 and 2. With one province, the same marks apply to it alone.
+
+### Limits stated up front
+- 15 locked quarters, with two provinces sharing weather and demand: only a strong signal
+  will pass, and a miss may mean "undecided".
+- Gas plants, small plants and plants without plumes are in the total but not in the estimate.
+  Plumes were seen at about half of earlier candidates.
+- The night signal was weak at Qingdao and Binhai, so this may be mostly a daytime test.
+- Tracker capacity is an undated snapshot, so weights are approximate.
+
+**Downloads, not yet approved:** Gate 1 about 0.9 GB. Later gates about 2 GB more, keeping only
+the thermal and cloud layers.
 
 ## 2.11 USGS login for late-December Landsat
 
