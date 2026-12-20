@@ -612,6 +612,13 @@ Wushashan, Liuheng.
   because targets now sit on both sides of the outfall.
 - S1 and S2 are reported beside the main result and can't change the verdict.
 
+### Amendment 3 (2026-12-19, approved by the user): one clear pass is enough
+- A site-quarter now needs **1 usable pass, not 2**. Nothing else changes: still at least 4 sites holding
+  half the capacity, in both quarters compared.
+- Chosen after seeing image counts (1 of 12 development quarters usable at 2 passes, 10 at 1),
+  before any Ember value was opened. Cost: each site's quarter is noisier.
+- Night data is out at all six sites (FINDINGS.md 6), so the index is Landsat by day.
+
 ### Gate 2: development, 2019-2022
 - Continue if the pooled correlation of year-on-year changes is at least 0.40 and above placebo
   (up to 12 quarters per province), and at least 75% of province-quarters are usable.

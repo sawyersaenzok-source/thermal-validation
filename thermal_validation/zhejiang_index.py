@@ -113,10 +113,10 @@ def z_scores(d: pd.DataFrame, night_sites) -> pd.DataFrame:
 
 
 def site_quarters(z: pd.DataFrame, col="z") -> pd.DataFrame:
-    """Quarter x site mean z-score; at least 2 passes."""
+    """Quarter x site mean z-score; at least 1 pass (amendment 3)."""
     z = z.dropna(subset=[col])
     g = z.groupby([z.when.dt.to_period("Q"), "site"])[col]
-    return g.mean().where(g.size() >= 2).unstack().reindex(columns=SITES)
+    return g.mean().unstack().reindex(columns=SITES)
 
 
 def level(sq: pd.DataFrame, sites=SITES) -> pd.Series:
