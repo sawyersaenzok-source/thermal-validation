@@ -542,6 +542,76 @@ January 20 and February 3.
 - Score against the first Ember file that contains December. Benchmark: each province's 2026Q3 growth.
   Two numbers prove little: it is reported separately and can't change Gate 3.
 
+### Amendment 2 (2026-12-19, user's request): Zhejiang alone, rules for the locked test
+Jiangsu stopped at Gate 1. Written before the night check and before any Ember value is opened.
+Where this differs from Gates 2-3 below, this wins. Sites: Beilun, Yueqing, Yuhuan, Ninghai,
+Wushashan, Liuheng.
+
+**1. Verdict on the 15 locked quarters.** r = correlation of year-on-year changes. The mark rises from
+0.40 to 0.50, the level 15 points need to beat chance.
+
+| Verdict | Rule |
+|---|---|
+| **Pass** | all of: r >= 0.50; 95% interval above 0; r above placebo; lower error than national fossil growth alone; at least 12 usable quarters |
+| **Fail** | r < 0.20, or r no higher than placebo |
+| **Undecided** | everything else |
+
+- Fail is checked first. Interval: resample blocks of 4 quarters, 2,000 times, seed 0.
+- What to expect, if quarters were independent (they aren't quite, so reality is worse):
+
+| True correlation | Chance r >= 0.50 | Chance r < 0.20 |
+|---|---|---|
+| 0 (nothing there) | 3% | 76% |
+| 0.5 (like the US lakes) | 50% | 12% |
+| 0.6 | 69% | 5% |
+| 0.8 | 97% | under 1% |
+
+- So even a real signal of US strength has at most an even chance of passing. Undecided means
+  undecided: no rescoring and no softer marks. Later quarters would need a new written test.
+- Gate 2 keeps its 0.40 mark (up to 12 quarters): it decides whether to go on, not whether it works.
+
+**2. Beilun** stays in the main index. Pre-registered secondary S1: the same index without Beilun.
+
+**3. Plants that started selling steam.** Dates from public reports:
+
+| Plant | Steam began | Treatment |
+|---|---|---|
+| Yuhuan | August 2020 (year inferred from the article's sequence) | 2020Q3 |
+| Wushashan | August 2022 | 2022Q3 |
+| Liuheng | about January 2023 (a small network; year inferred) | 2023Q1 |
+| Beilun, Ninghai | 2009 and 2016 | none. Ninghai ordered a second steam link in late 2024; no start date found |
+| Yueqing | network due October 2018; start not confirmed | none |
+
+- **Decided: the main index has no correction.** Wushashan's 438,000 tonnes a year is about 40 MW of
+  heat, roughly 1-3% of what the plant puts in the sea, well below the noise of one quarter.
+- Pre-registered secondary S2, the step term: in year-on-year changes a step matters only where the
+  start falls between the two quarters, so S2 drops that plant's changes for the start quarter and
+  the next four.
+
+**4. Weights: capacity online in each quarter**, averaged over its days. Tracker capacity, plus:
+
+| Plant | GW before | New units |
+|---|---|---|
+| Beilun | 5.10 | +1.0 on 2025-07-06, +1.0 on 2025-11-03 (old units 1 and 2 assumed still open) |
+| Yueqing | 2.52 | +1.0 on 2023-04-27, +1.0 on 2023-06-13 |
+| Liuheng | 2.00 | +1.0 on 2024-07-11 (reported July 12), +1.0 on 2024-11-18 |
+| Yuhuan, Ninghai, Wushashan | 4.20, 4.40, 2.40 | none found |
+
+- **Year-on-year index:** for each plant measured in both quarters, the change in its mean z-score;
+  then the average weighted by its mean capacity over the two. Comparing a plant only with itself
+  stops a change of weights from looking like a change in output. At least 4 plants holding half
+  the capacity. Levels use each quarter's own weights.
+- All 6 GW of new units fall inside the locked period. They may discharge outside an
+  outline drawn from 2019-2022 images; outlines don't change, so this is a known risk.
+
+**Details fixed here**
+- Ember growth = log change in fossil generation per hour against the same quarter a year earlier.
+- "National fossil growth alone": growth fitted on national fossil growth, 2020Q1-2022Q4, against the same
+  with the index added. Error = root mean square over the usable locked quarters.
+- Night check: usable nights as in 2.8, but a night shows the plume by amendment 1's tidal rule,
+  because targets now sit on both sides of the outfall.
+- S1 and S2 are reported beside the main result and can't change the verdict.
+
 ### Gate 2: development, 2019-2022
 - Continue if the pooled correlation of year-on-year changes is at least 0.40 and above placebo
   (up to 12 quarters per province), and at least 75% of province-quarters are usable.
