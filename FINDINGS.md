@@ -16,6 +16,26 @@
   -0.22 to 0.18. ECOSTRESS mainly helps by filling quarters with few Landsat passes.
 - Rules fixed before running. Reproduce: `python -m thermal_validation.gate0`.
 
+### Gate A: plumes at the 10 named candidates, 2019-2022 Landsat (2026-12-19)
+**Likely stop: 5 pass the numeric rule, but by eye only 2 are clear and unshared, plus 1
+doubtful. The plan needs 4.** Awaiting the user's check of the images. No generation data
+opened. 120 scenes, none failed.
+
+| Candidate | Rule | Patch km2 | Warm on | By eye |
+|---|---|---|---|---|
+| Laizhou | pass | 3.73 | 9 of 10 | **Clear**: hot core at the outfall |
+| Qingdao | pass | 1.52 | 9 of 9 | **Clear**: hot core at the outfall |
+| Caojing | pass | 0.79 | 5 of 7 | **Doubtful**: much of the shore is warm too; on 2020-12-22 the heat was east of the jetty, outside the patch |
+| Waigaoqiao | pass | 1.66 | 9 of 9 | Clear plume, but Shanghai Electric's line covers only part of the site: drop |
+| Shantou Fengsheng | pass | 0.64 | 10 of 10 | The patch is at Haimen, the 4.1 GW plant next door: drop |
+| Binhai | fail | 0.04 | 5 of 6 | Real hot outflow (up to 7.8 C), but on tidal flats that are rarely clear water |
+| Changsha | fail | 0.17 | 1 of 4 | Warm patch on several dates, mostly autumn and winter, often masked. "No plume" in section 4 was too strong |
+| Wuhu, Changde, Wujing | fail | 0.02-0.03 | | No plume; only shoreline warmth |
+
+- Not done yet: outlines, the night check (needs ECOSTRESS) and unit start dates.
+- Images: `data/china/gate_a/`. Reproduce: `python -m thermal_validation.china_gate_a download`,
+  `score`, then `python -m thermal_validation.china_gate_a_sheets`.
+
 ## 5. Phase 2: ECOSTRESS, quarterly totals, listed companies (EXPLORATORY, 2026-12-19)
 
 ### ECOSTRESS at the 7 US lake plants, 2023-01 to 2026-09
