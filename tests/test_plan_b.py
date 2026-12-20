@@ -52,3 +52,14 @@ def test_tidal_scene_counts_whichever_side_is_warm():
 
 def test_every_river_plant_is_a_candidate_name():
     assert len(plan_b.TYPES) == 23 and all(v[0] in ("river", "tidal") for v in plan_b.TYPES.values())
+
+
+def test_river_body_leaves_out_a_reservoir_by_the_bank():
+    water = np.zeros((60, 60), bool)
+    water[5:25] = True  # river
+    water[35:50, 10:30] = True  # reservoir
+    body = np.where(water, 1, 0)
+    body[35:50] *= 2
+    line = np.array([[x * 30.0, -15 * 30.0] for x in range(60)])
+    kept = plan_b.river_body(water, body, line, 0, 0)
+    assert kept[15].all() and not kept[35:].any()

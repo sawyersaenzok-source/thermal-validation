@@ -129,14 +129,26 @@ def open_water(a, mean, water, body, km):
     return out | {"target": t, "background": bg & ~pl, "placebo": pl}
 
 
-def bank(a, mean, wet, water, p, b, crs, kind, names):
+def river_body(water, body, line, left, top):
+    """Only the water body the river's centerline runs through: no ponds or reservoirs beside the bank."""
+    r, c = ((top - line[:, 1]) / 30).astype(int), ((line[:, 0] - left) / 30).astype(int)
+    inside = (r >= 0) & (c >= 0) & (r < water.shape[0]) & (c < water.shape[1])
+    on = np.zeros(water.shape, bool)
+    on[r[inside], c[inside]] = True
+    near = body[ndimage.binary_dilation(on, iterations=10) & (body > 0)]
+    return water & (body == np.bincount(near).argmax()) if near.size else np.zeros_like(water)
+
+
+def bank(a, mean, wet, water, body, p, b, crs, kind, names):
     """Bank strip of at least 600 m, then a target along it."""
     ways, rivers = river.lines(p.plant, crs)
     tr = rasterio.transform.from_origin(b.left, b.top, 30, 30)
     (x,), (y,) = warp_xy("EPSG:4326", crs, [p.lon], [p.lat])
     r, c = (b.top - y) / 30, (x - b.left) / 30
     yy, xx = np.indices(wet.shape)
-    pos = river.along(river.centerline(rivers, names), b.left + (xx + 0.5) * 30, b.top - (yy + 0.5) * 30)
+    line = river.centerline(rivers, names)
+    water = river_body(water, body, line, b.left, b.top)
+    pos = river.along(line, b.left + (xx + 0.5) * 30, b.top - (yy + 0.5) * 30)
     strip, bins = river.bank_strip(wet, water, river.draw_bridges(ways, wet.shape, tr), pos, (r, c))
     prof = river.profile(mean, strip, bins)
     hit = river.find_strip(prof, int(bins[int(r), int(c)]), kind == "tidal")
@@ -162,7 +174,7 @@ def analyse(p, s):
     mean = mean_map(a)
     ext, km = geometry(b, crs, wet.shape, p.lon, p.lat)
     kind, names = TYPES.get(p["name"], ("open", ()))
-    res = open_water(a, mean, water, body, km) if kind == "open" else bank(a, mean, wet, water, p, b, crs, kind, names)
+    res = open_water(a, mean, water, body, km) if kind == "open" else bank(a, mean, wet, water, body, p, b, crs, kind, names)
     ex, ok = shows(a, res["target"], res["background"], res["placebo"], kind != "river") if "target" in res else (np.full(len(a), np.nan), np.zeros(len(a), bool))
     v = verdict(MIN_AREA if res["enough"] else 0, np.where(ok, 9.0, np.where(np.isfinite(ex), 0.0, np.nan)), s.summer)
     old = largest_patch((np.nan_to_num(mean, nan=-9) >= 1) & (km <= MAX_KM)).sum() * PX_KM2
