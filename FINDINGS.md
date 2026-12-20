@@ -115,6 +115,19 @@ measurement. Allowing up to 50% cloud, the most generous case, gives Qingdao 13 
 - **Only about half will have a visible plume** (5 of 10 here, 5 of 12 in section 4), so halve
   those shares: roughly 10% for Shandong and 33-49% for the rest.
 
+### Plan B: which candidates supply heat (public reports, 2026-12-19)
+| Evidence | Plants |
+|---|---|
+| Supplies steam or heat to outside users | Taizhou, Taicanggang, Huaneng Taicang, Guohua Taicang, Chenjiagang (after a retrofit, since end 2022), Beilun, Ninghai (since 2016), Wushashan (since August 2022), Taizhou-1, Jiaxing |
+| Named as a heat source, or network built or planned | Nanre, Jinling, Sulong, Yueqing, Zhenhai |
+| Electricity only as of a 2024 plan | Taizhou-2 |
+| Not found | the other 20 |
+
+- Almost all of it is industrial steam. No candidate was confirmed heating homes. Xutang was chosen to heat
+  Pizhou's homes, but that was put on hold.
+- Chenjiagang and Wushashan started in 2022, between the development and locked periods, so their
+  waste heat per MWh may be lower in the test period.
+
 ## 5. Phase 2: ECOSTRESS, quarterly totals, listed companies (EXPLORATORY, 2026-12-19)
 
 ### ECOSTRESS at the 7 US lake plants, 2023-01 to 2026-09

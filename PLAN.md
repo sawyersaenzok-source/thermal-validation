@@ -484,6 +484,64 @@ Develop 2019-2022. Lock 2023Q1 to 2026Q3, scored once. Year-on-year for 2023 use
 - New units need no new series: they are part of the province's total too.
 - Placebo: the same calculation on each site's placebo water.
 
+### Amendment 1 (2026-12-19, user's request, written before any plan B download)
+Replaces the matching parts above. The only one allowed before Gate 1 is scored. **Not fully
+blind:** Ligang, Ninghai and Lanxi were in the 2.2 sample and Binhai in Gate A, so four of 36
+candidates had been seen. The river rule was tried on five Gate A windows outside plan B.
+
+**Each plant's water type is set beforehand** in `thermal_validation/plan_b.py`, with no second try under
+another type:
+
+| Type | Plants |
+|---|---|
+| River | Yangtze above Jiangyin (Nanre, Jinling, Datang Nanjing, Jurong, Zhenjiang, Yangzhou, Jianbi, Taizhou); Lanxi |
+| Tidal river | Yangtze from Ligang down (Ligang, Sulong, Jingjiang, Shazhou, Nantong, Changshu 1 and 2, three Taicang plants); Chenjiagang, Sheyanggang, Wenzhou, Taizhou-1 |
+| Open water | all others: sea, Hangzhou Bay, and Xutang inland |
+
+**1. River rule, instead of area.** Strip = innermost 150 m of usable water along the plant's own
+bank (already 90 m from land), averaged every 100 m along the river. River lines and bridges
+come from OpenStreetMap; water within 150 m of a bridge is masked.
+- Plume: a run starting within 2 km of the plant and going downstream, at least 1.0 C warmer than the
+  same bank 1-4 km upstream, with gaps of at most 200 m. **Minimum 600 m**, six thermal pixels.
+- Tidal river: the run may go both ways, judged against the same bank 2-5 km away on both sides.
+- Dry-season tides can reverse the Yangtze as far up as Zhenjiang, so "upstream" can carry some
+  plume there. That makes the rule stricter, not looser.
+- Tried on old windows: Waigaoqiao (2 km) and Changsha (600 m) keep their strips; Changde and Wujing
+  have none. **Wuhu still fails**: its strip is 100-300 m. Wuhu's bank also has a 900 m warm
+  stretch far from the plant, so this rule can be fooled and the eye check matters.
+
+**2. Tides.** On tidal rivers and open water the target sits around the outfall on both sides:
+all usable water within 400 m of the hottest point (tidal river: 400 m of bank each way). A
+river target is the first 1.5 km of the run. On tidal sites a date shows the plume if the
+target's 90th percentile is 1.0 C or more above the background median and also 1.0 C or
+more above the placebo's 90th percentile, so either side can be the warm one.
+- Open water must still show a 0.1 km2 patch in the average. A plume that changes sides is
+  diluted there, so some real ones may be missed.
+- This date check is looser than Gate A's: on old images Caojing goes from fail to pass. The
+  2.8 plant test stays stopped.
+
+**3. Background from the same water body.** Bodies are split where the channel is narrower than
+about 360 m. Anomalies, background and placebo all use the target's own body. On rivers the
+background is the same-bank reference strip; its farthest third is the placebo.
+
+**4. Steam and heat.** Public sources show industrial steam supply at 15 of 36 plants (FINDINGS.md 6);
+the rest are "not found", not "no". Industrial steam is year-round and growing: it cuts waste
+heat per MWh, which would make estimates drift low. Not corrected, reported as a limit.
+- Home heating is only known in Xuzhou. **Term, fixed now:** for Xutang, Chenjiagang, Binhai and
+  Sheyanggang, z-scores use separate means inside and outside November 21 - March 10 (Xuzhou's
+  legal season), each needing 4 passes in 2019-2022; otherwise one mean. It mostly cancels
+  in year-on-year changes, so it matters mainly for levels and months.
+
+**5. Live forecast, 2026Q4.** Ember's file dated November 3 ended in September; November data was out by
+December 18, days after the national release. The national December release is expected
+about January 18-20, 2027 (calendar not yet posted), so Ember should follow between about
+January 20 and February 3.
+- **Freeze and push both provinces' 2026Q4 year-on-year estimates by January 10, 2027**, with the scene
+  list. Passes arriving later are not added. It needs Gate 2 passed and the method frozen by
+  then, and the USGS login (2.11) for late December.
+- Score against the first Ember file that contains December. Benchmark: each province's 2026Q3 growth.
+  Two numbers prove little: it is reported separately and can't change Gate 3.
+
 ### Gate 2: development, 2019-2022
 - Continue if the pooled correlation of year-on-year changes is at least 0.40 and above placebo
   (up to 12 quarters per province), and at least 75% of province-quarters are usable.
