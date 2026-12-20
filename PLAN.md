@@ -447,7 +447,7 @@ Paper research only: no trading, no orders, no live signals.
 
 ## 2.10 Plan B: provincial test. Own track. RULES LOCKED 2026-12-19, nothing downloaded or opened
 
-**STOPPED 2026-12-19 at Gate 2:** correlation 0.12 against 0.40. Gate 3 won't run. See `FINDINGS.md` 6.
+**CLOSED 2026-12-19 by the user, after stopping at Gate 2:** correlation 0.12 against 0.40. Gate 3 won't run. See `FINDINGS.md` 6.
 
 **Question:** do satellite estimates of big waterside plants track a province's fossil
 generation? Provinces: **Jiangsu and Zhejiang**. Others only as a new, separately written test.
