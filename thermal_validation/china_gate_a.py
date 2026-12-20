@@ -2,7 +2,8 @@
 
 Uses Landsat only, 2019-2022. No generation data is read anywhere in this file.
 Run: python -m thermal_validation.china_gate_a download
-     python -m thermal_validation.china_gate_a score
+     python -m thermal_validation.china_gate_a score       (first rule)
+     python -m thermal_validation.china_gate_a rescore     (amended rule: water area fixed from many dates)
 """
 import sys
 from concurrent.futures import ThreadPoolExecutor
@@ -64,14 +65,26 @@ def download() -> None:
               "summer", int(s.summer.sum()), flush=True)
 
 
-def load(files):
+def fixed_water(files, share=0.75) -> np.ndarray:
+    """Amended rule: NDWI above 0 on at least `share` of cloud-free looks, 90 m in from the edge."""
+    wet, looks = 0, 0
+    for f in files:
+        with rasterio.open(f) as d:
+            q, green, nir = (d.read(i)[:400, :400] for i in (3, 6, 8))
+        clear = (q & 0b11111) == 0
+        # NDWI > 0 is the same as green reflectance > near-infrared (equal scaling, positive sum)
+        wet, looks = wet + (clear & (green > nir)), looks + clear
+    return erode((looks >= len(files) / 2) & (wet >= share * np.maximum(looks, 1)))
+
+
+def load(files, fixed=False):
     """Per scene: water temperature minus that scene's water median (NaN off water), clear mask, optical; plus the grid."""
-    out = []
+    out, area = [], fixed_water(files) if fixed else None
     for f in files:
         with rasterio.open(f) as d:
             a, b, crs = d.read()[:, :400, :400], d.bounds, d.crs
         q = a[2]
-        clear, water = (q & 0b11111) == 0, erode((q >> 7) & 1 == 1)
+        clear, water = (q & 0b11111) == 0, area if fixed else erode((q >> 7) & 1 == 1)
         k = np.where(clear & water, st_kelvin(a[0]), np.nan)
         rgb = np.clip((np.moveaxis(a[4:7], 0, 2) * 2.75e-5 - 0.2) / 0.3, 0, 1) ** 0.7
         out.append({"anom": k - np.nanmedian(k) if np.isfinite(k).any() else k, "clear": clear, "water": water, "rgb": rgb})
@@ -111,12 +124,12 @@ def geometry(b, crs, shape, lon, lat):
     return ext, np.hypot(ext[0] + (c + 0.5) * 30, ext[3] - (r + 0.5) * 30) / 1000
 
 
-def score() -> None:
+def score(fixed=False) -> None:
     g = pd.read_csv("data/china/plants_1gw.csv").set_index("plant")
     idx, rows = pd.read_csv(INDEX), []
     for key, name in PLANTS.items():
         p, s = g.loc[name + " Power Station"], idx[(idx.key == key) & idx.ok]
-        scenes, b, crs = load(s.file)
+        scenes, b, crs = load(s.file, fixed)
         mean = average(scenes)
         ext, km = geometry(b, crs, mean.shape, p.lon, p.lat)
         hot, per = plume(mean, scenes, km)
@@ -125,9 +138,12 @@ def score() -> None:
                      "mean_C": round(float(np.nanmean(mean[hot])), 1) if hot.any() else np.nan,
                      "nearest_km": round(float(km[hot].min()), 1) if hot.any() else np.nan, **verdict(area, per, s.summer)})
     d = pd.DataFrame(rows)
-    d.to_csv("data/china/gate_a.csv", index=False)
+    out = Path("data/china/gate_a_amended.csv" if fixed else "data/china/gate_a.csv")
+    if fixed and out.exists():
+        raise SystemExit("The amended rule is run once, and it has been.")
+    d.to_csv(out, index=False)
     print(d.to_string())
 
 
 if __name__ == "__main__":
-    {"download": download, "score": score}[sys.argv[1]]()
+    {"download": download, "score": score, "rescore": lambda: score(True)}[sys.argv[1]]()

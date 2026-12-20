@@ -321,6 +321,22 @@ night alone on the same plant-quarters, the placebo, and the interval on the dif
 - **Stop if fewer than 4 plants remain.** At the 5-in-12 rate seen so far, stopping here
   is a real possibility.
 
+### Gate A amendment (approved 2026-12-19, written before its single rerun)
+Made after seeing the first images, but before any generation data. Reason: the satellite's
+per-date water flag calls muddy water land or snow. In Binhai's sea area it says "water" on
+only 46% of clear looks. Only the flags were examined to choose this, not temperatures.
+
+- **The one change:** water is a fixed area per plant: pixels that are greener than
+  near-infrared (NDWI above 0) on at least 75% of cloud-free looks over the 12 dates, then
+  90 m in from its edge. On each date every cloud-free pixel inside it counts, whatever the
+  per-date water or snow flag says. The 75% matches the water standard in 2.2 and is meant to
+  leave out flats that are often dry.
+- Everything else is unchanged: same 120 scenes, all 10 plants, same thresholds.
+- **Qualifies** = passes the numeric rule, has an unshared plume, and looks like an outflow by
+  eye. Waigaoqiao and Fengsheng stay out, since no mask fixes a shared plume. **A doubtful
+  plant does not count.** A warm strip along the whole shore is not an outflow.
+- Rerun once. Fewer than 4 qualify: the China plant test stops for good.
+
 ### Combined estimate
 - Landsat 8/9 by day plus ECOSTRESS v002 by night (sun below the horizon, location flag Best
   or Good, not obstructed). ECOSTRESS by day is left out: it barely beat season in 2.6.

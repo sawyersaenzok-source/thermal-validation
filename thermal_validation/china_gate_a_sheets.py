@@ -1,7 +1,9 @@
 """Gate A review images, one sheet per candidate, for checking plumes by eye. No generation data.
 
 Run after china_gate_a score: python -m thermal_validation.china_gate_a_sheets   (writes data/china/gate_a/*.png)
+Add 'amended' for the fixed-water rule (data/china/gate_a_amended/).
 """
+import sys
 from pathlib import Path
 
 import matplotlib
@@ -35,8 +37,8 @@ def water(ax, anom, ext):
     return ax.imshow(anom, extent=ext, cmap=DIVERGING, vmin=-4, vmax=4, interpolation="nearest")
 
 
-def sheet(key, name, p, row, scenes_idx, out):
-    scenes, b, crs = load(scenes_idx.file)
+def sheet(key, name, p, row, scenes_idx, out, fixed):
+    scenes, b, crs = load(scenes_idx.file, fixed)
     mean = average(scenes)
     ext, km = geometry(b, crs, mean.shape, p.lon, p.lat)
     hot, per = plume(mean, scenes, km)
@@ -82,12 +84,14 @@ def sheet(key, name, p, row, scenes_idx, out):
 
 
 def main() -> None:
+    fixed = "amended" in sys.argv
+    tag = "gate_a_amended" if fixed else "gate_a"
     g = pd.read_csv("data/china/plants_1gw.csv").set_index("plant")
-    idx, res = pd.read_csv(INDEX), pd.read_csv("data/china/gate_a.csv").set_index("key")
-    Path("data/china/gate_a").mkdir(parents=True, exist_ok=True)
+    idx, res = pd.read_csv(INDEX), pd.read_csv(f"data/china/{tag}.csv").set_index("key")
+    Path(f"data/china/{tag}").mkdir(parents=True, exist_ok=True)
     for i, (key, name) in enumerate(PLANTS.items(), 1):
-        out = f"data/china/gate_a/{i:02d}_{key}.png"
-        sheet(key, name, g.loc[name + " Power Station"], res.loc[key], idx[(idx.key == key) & idx.ok], out)
+        out = f"data/china/{tag}/{i:02d}_{key}.png"
+        sheet(key, name, g.loc[name + " Power Station"], res.loc[key], idx[(idx.key == key) & idx.ok], out, fixed)
         print(out, flush=True)
 
 
