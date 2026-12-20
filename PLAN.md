@@ -420,3 +420,36 @@ Paper research only: no trading, no orders, no live signals.
   the average power price, and earnings sometimes come out close by: flag those events.
 - Huadian's two share lines are one event, not two.
 - Prices come from an unofficial free feed (Yahoo). Check dividends and trading halts.
+
+## 2.10 Plan B: provincial answer key. SCOPED ONLY, not approved
+
+Use if 2.8 stops. Scoping numbers are in FINDINGS.md section 6.
+
+- **Answer key:** Ember's free monthly provincial file. Use fossil generation, not coal, because
+  the coal and gas split is estimated. Treat January and February as one period.
+- **Gains:** plants sharing a plume can be used, since the province total covers them all, so
+  Waigaoqiao and Haimen come back. About 130 months per province instead of quarters.
+- **Problems:** gas plants are in the total but not in our plumes; plants without plumes may
+  behave differently; and at about 1 clear pass a month per plant, single months will be
+  noisy. The national version (2.3) was shelved for that reason.
+- **Order if approved:** Jiangsu and Zhejiang first (good coverage, many plants). Then Shanghai
+  (only 6 plants) and Guangdong (cloudy). Skip Shandong (plumes cover about 10% of its coal).
+- Same protections: plumes confirmed blind, 2019-2022 to develop, 2023 on locked, quarterly as
+  the main test and monthly as secondary, and the Ember file stays unopened until the method
+  is committed.
+
+## 2.11 USGS login for late-December Landsat
+
+1. At https://ers.cr.usgs.gov choose **Create New Account** and fill in the forms (they ask for
+   address, phone and how you use the data).
+2. Click the link in the confirmation email and enter the username to activate it.
+3. Sign in, open the profile, choose **Request Access**, then **M2M API**, and answer the
+   questions. Review takes "24 to 48 business hours", so apply before the holidays.
+4. Create an **application token** in the profile. The old password login was due to be
+   retired in February 2025, so scripts need the token.
+5. Add `USGS_USERNAME` and `USGS_TOKEN` to `.env`. Never paste them in chat.
+6. Test on November scenes before January.
+
+- USGS data portals are down Monday 2026-12-21, about 7:00 AM to 2:00 PM Central.
+- A passkey is optional. Not confirmed: the exact token menu, and whether step 3 is needed
+  for manual downloads through EarthExplorer, which is the fallback if approval is late.

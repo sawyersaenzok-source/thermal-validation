@@ -17,7 +17,7 @@
 - Rules fixed before running. Reproduce: `python -m thermal_validation.gate0`.
 
 ### Gate A: plumes at the 10 named candidates, 2019-2022 Landsat (2026-12-19)
-**Likely stop: 5 pass the numeric rule, but by eye only 2 are clear and unshared, plus 1
+**First run (superseded by the amended rerun below). Likely stop: 5 pass the numeric rule, but by eye only 2 are clear and unshared, plus 1
 doubtful. The plan needs 4.** Awaiting the user's check of the images. No generation data
 opened. 120 scenes, none failed.
 
@@ -35,6 +35,51 @@ opened. 120 scenes, none failed.
 - Not done yet: outlines, the night check (needs ECOSTRESS) and unit start dates.
 - Images: `data/china/gate_a/`. Reproduce: `python -m thermal_validation.china_gate_a download`,
   `score`, then `python -m thermal_validation.china_gate_a_sheets`.
+
+### Gate A rerun with the fixed water area (2026-12-19)
+**Exactly 4 qualify, the minimum, so the test does not stop.** Rule written in `78b554f` and
+run once, after seeing the first images but with no generation data. Awaiting the user's check.
+
+| Candidate | Rule | Patch km2 | Warm on | Qualifies |
+|---|---|---|---|---|
+| Laizhou | pass | 3.83 | 10 of 11 | **Yes** |
+| Qingdao | pass | 1.45 | 9 of 10 | **Yes** |
+| Binhai | pass | 1.69 | 9 of 11 | **Yes**: hot core where the outfall canal meets the sea |
+| Changsha | pass | 0.15 | 9 of 11 | **Yes, weakest**: strong October-December, faint in April, only 1 warm April-September date |
+| Waigaoqiao | pass | 1.66 | 11 of 11 | No: published line covers part of the site |
+| Fengsheng | pass | 0.53 | 10 of 10 | No: the plume is Haimen's |
+| Caojing | fail | 0.40 | 7 of 12 | No |
+| Wuhu, Changde, Wujing | fail | 0.01-0.03 | | No |
+
+- **Not hot mud:** counting only pixels that were wet that day, on dates when at least 80% of
+  the patch was clear and wet, Binhai is warm on 7 of 9 and Changsha on 9 of 11. This
+  check was added after the rerun.
+- The tracker shows no other operating coal plant within 8 km of the four. Other factories
+  aren't in it.
+- **No slack.** Outlines, night plumes and unit start dates are unchecked, and losing one
+  plant stops the test. Binhai is adding units, so its series may need splitting.
+- Images: `data/china/gate_a_amended/`. Reproduce: `china_gate_a rescore` (refuses a second run),
+  then `china_gate_a_sheets amended`.
+
+### Plan B scoping: provincial generation as the answer key (metadata only)
+- **Free data exists:** Ember's China file has monthly generation for every province by fuel,
+  complete for all 5 provinces from 2016-01 to 2026-11, 6 MB, updated 2026-12-18. Only its
+  province, date and fuel columns were read; no values were shown or saved.
+- It is NBS data, corrected and rescaled. Thermal totals come from NBS; the coal and gas split is
+  estimated, and so is the January-February split. NBS's own site publishes monthly
+  provincial data but did not resolve from this computer, so its thermal series is unchecked.
+- "Big" means 1 GW or more with large water within 2 km (tracker mirror):
+
+| Province | Coal GW | Big plants near water | Their GW | Share of coal GW | Clear Landsat a month per plant |
+|---|---|---|---|---|---|
+| Shanghai | 15.7 | 6 | 15.2 | 97% | 1.0 |
+| Zhejiang | 45.3 | 13 | 39.2 | 86% | 1.0 |
+| Guangdong | 70.1 | 23 | 52.3 | 75% | 0.6 |
+| Jiangsu | 75.6 | 23 | 49.9 | 66% | 1.3 |
+| Shandong | 102.0 | 11 | 21.0 | 21% | 1.7 |
+
+- **Only about half will have a visible plume** (5 of 10 here, 5 of 12 in section 4), so halve
+  those shares: roughly 10% for Shandong and 33-49% for the rest.
 
 ## 5. Phase 2: ECOSTRESS, quarterly totals, listed companies (EXPLORATORY, 2026-12-19)
 
