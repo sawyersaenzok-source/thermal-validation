@@ -562,8 +562,8 @@ Wushashan, Liuheng.
 | True correlation | Chance r >= 0.50 | Chance r < 0.20 |
 |---|---|---|
 | 0 (nothing there) | 3% | 76% |
-| 0.5 (like the US lakes) | 50% | 12% |
-| 0.6 | 69% | 5% |
+| 0.5 (like the US lakes) | 50% | 11% |
+| 0.6 | 69% | 4% |
 | 0.8 | 97% | under 1% |
 
 - So even a real signal of US strength has at most an even chance of passing. Undecided means
