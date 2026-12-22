@@ -9,6 +9,8 @@ unless the user explicitly asks.
 Read `PLAN.md` before proposing or running an analysis. Put results in
 `FINDINGS.md` (create it with the first result), including failures.
 
+Keep final summaries to the user short and in plain language, under 15 lines.
+
 ## Status
 
 - **Done:** the locked test (2025-01 to 2026-09) was scored once on 2026-12-19.

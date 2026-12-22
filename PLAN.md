@@ -758,3 +758,31 @@ asks first whether *any* site shows heat, before any timing test.
 - Old halls, bitcoin mines and factories on or next to 15 sites were already hot before the AI buildings.
 - Dense clusters (Northern Virginia, New Albany, Phoenix West Valley) leave no clean background.
 - Epoch dates for 53 of 63 sites are Epoch's own estimates, so a failure may be the answer key's fault.
+
+### Gate 1, LOCKED 2026-12-22 before any image of these sites was downloaded (user approved; replaces the Gate 1 sketch above)
+**Question:** does any running campus show night heat at all? Code: `thermal_validation/dc_gate1.py` (`select`, `fetch`, `score`).
+- **Sites:** half of the 47 running campuses (DC03 out), rounded up: 24. Only campuses with first power by 2026-06-01
+  (so there is running time after the guard). Order, at the user's request: on-site or nearby gas now (New Albany,
+  Colossus 1, Abilene, Colossus 2), then by planned MW. List: `config/dc_gate1_sites.csv`. The other 23 are held back.
+- **Placebo per site:** the largest OpenStreetMap building tagged warehouse, industrial, commercial, retail or
+  manufacture, 3-15 km away, at least 2 ha, not a data center, at least 1.5 km from any campus outline. Chosen from
+  tags only (`config/dc_gate1_placebos.geojson`). Its build date wasn't checked.
+- **Data:** ECOSTRESS L2T LSTE v002, 2018-07-01 to 2026-11-30, night (sun below horizon), location flag Best or Good,
+  newest build; one observation per orbit (the tile covering most clear target and background).
+- **Measurement:** target = Epoch building and cooling outlines; background = 250-1000 m from the target, more than 60 m
+  from any campus outline (and from the placebo itself). Kept if target and background are each at least 80% imaged
+  and 80% clear. **dT = mean target minus median background.** A target needs at least 10 ECOSTRESS pixels.
+- **Phases:** pre-operation = before first power minus 60 days; running = from first power plus 90 days. Each needs at
+  least 8 usable passes. First power = Epoch's campus date (`date_kind` says how good it is).
+- **Season adjustment:** fitted on pre-operation passes only: day of year (sine, cosine), background temperature, and
+  local solar hour (sine, cosine) if at least 30 passes; with under 15, subtract the pre-operation median instead.
+- **Per target:** AUC of adjusted dT, running vs. pre-operation; bootstrap 95% interval (1,000); one-sided permutation
+  p (2,000; seed 0). Also reported, not counted: AUC against the last pre-operation year only, and a separate
+  "generators" target at sites with Epoch generator outlines.
+- **Gate passes if all hold:** at least 6 scored sites; median site AUC >= 0.70; at least a third of sites >= 0.75;
+  median site AUC above the median placebo AUC; more sites than placebos at >= 0.75.
+- **A site "shows heat"** if AUC >= 0.75, p < 0.05 divided by the number of scored sites, and its placebo's AUC is under 0.60.
+- **Outcomes:** gate passes: write the Gate 2 rules. Gate fails and no site shows heat: **close the track** in
+  `FINDINGS.md`. Gate fails but a site shows heat: stop and report those sites to the user.
+- Scored once; `score` refuses to run again. Known bias: pre-operation includes construction, which raised night dT
+  at Muskogee, so this test leans toward finding heat.

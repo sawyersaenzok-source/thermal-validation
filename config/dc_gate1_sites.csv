@@ -1,0 +1,25 @@
+site_id,entries,state,planned_mw,first_power,date_kind,gas,lon,lat
+DC11,Google New Albany + AWS New Albany + Meta Prometheus,Ohio,2653.0,2024-04-20,estimated,on-site,-82.74918243585024,40.0835584403713
+DC28,Colossus 2,Tennessee,2395.0,2025-10-19,estimated,nearby,-90.038543,34.989331500000006
+DC25,OpenAI Stargate Abilene + Crusoe Abilene Expansion,Texas,2095.0,2025-09-26,reported,on-site,-99.78379384319283,32.49659882149513
+DC15,Colossus 1,Tennessee,442.0,2024-08-11,reported,on-site,-90.15546042296336,35.06016616737861
+DC34,Microsoft Fairwater Wisconsin,Wisconsin,2816.0,2026-04-16,reported,none found,-87.91520349999999,42.683698202113774
+DC21,Anthropic-Amazon New Carlisle,Indiana,2310.0,2025-06-23,estimated,none found,-86.471225996291,41.67935929360402
+DC37,Amazon Ridgeland,Mississippi,1008.0,2026-05-15,estimated,none found,-90.18978946705252,32.41046438859674
+DC07,QTS Richmond 1 + QTS Richmond 2 + QTS Richmond 3,Virginia,921.0,2024-01-29,seen,none found,-77.2469021560504,37.483220417292635
+DC27,Microsoft Fairwater Atlanta,Georgia,859.0,2025-10-14,reported,none found,-84.52452383751955,33.4571920559559
+DC20,Amazon Madison Mega Site,Mississippi,819.0,2025-06-23,estimated,none found,-90.0913265,32.597425
+DC30,Meta Eagle Mountain + QTS Eagle Mountain,Utah,590.0,2025-12-07,estimated,"adjacent, planned",-112.02393375,40.2651245
+DC29,CoreWeave Ellendale ND,North Dakota,520.0,2025-10-27,reported,none found,-98.5725168,46.01530355
+DC26,Core42 Lake Mariner + Anthropic Lake Mariner,New York,499.0,2025-10-01,estimated,none found,-78.60403902136352,43.35568002404657
+DC16,STACK Infrastructure NVA02,Virginia,487.0,2024-10-01,estimated,none found,-77.53963350000001,38.744820000000004
+DC10,Google Omaha,Nebraska,474.0,2024-04-08,estimated,none found,-96.09083780186626,41.341728
+DC09,Google Columbus,Ohio,464.0,2024-04-01,estimated,none found,-82.9966065,39.849132999999995
+DC14,Google Pryor (North),Oklahoma,442.0,2024-07-19,estimated,none found,-95.3234948330576,36.245349692692095
+DC19,CoreWeave Denton TX,Texas,395.0,2025-05-31,reported,none found,-97.21003106243163,33.21479285
+DC05,Google Storey County,Nevada,389.0,2023-08-30,estimated,none found,-119.430178,39.494683499999994
+DC36,Google Lincoln,Nebraska,339.0,2026-05-12,estimated,none found,-96.65363934999999,40.90704965
+DC12,Google Bristow,Virginia,286.0,2024-04-29,estimated,none found,-77.582982,38.777169
+DC13,Microsoft SAT40 + Vantage TX1,Texas,285.2,2024-05-24,estimated,none found,-98.79696465911609,29.416591690719308
+DC02,Google Papillion,Nebraska,284.0,2023-01-23,seen,none found,-96.14905617006775,41.13599849622392
+DC17,Google Council Bluffs (East),Iowa,284.0,2024-11-19,estimated,none found,-95.796854,41.172774000000004
