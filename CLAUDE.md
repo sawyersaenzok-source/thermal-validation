@@ -19,8 +19,8 @@ Keep final summaries to the user short and in plain language, under 15 lines.
 - **2023-01 to 2026-09 is now used up.** Any new analysis on it is exploratory. A
   new claim needs new plants or later dates, with rules fixed first.
 - Don't change `final.py`, the outlines or the pass marks to revise this verdict.
-- **Data centers (PLAN 2.13):** Gate 1 scored once 2026-12-22 and failed; heat showed only at Canton (DC20) and
-  Colossus 1 (DC15). Stopped for the user's decision. Its 24 sites and 2018-07 to 2026-11 are used up. DC03, DC52 and
+- **Data centers (PLAN 2.13): CLOSED 2026-12-22.** Gate 1 scored once and failed; heat showed only at Canton (DC20) and
+  Colossus 1 (DC15), not a usable tracker. Its 24 sites and 2018-07 to 2026-11 are used up. DC03, DC52 and
   the Goodyear warehouse (sanity check) stay out of any test.
 
 ## Domain rules (easy to get wrong)

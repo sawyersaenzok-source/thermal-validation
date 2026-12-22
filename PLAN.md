@@ -693,7 +693,7 @@ already say about monthly crude burn? Scoping: `FINDINGS.md` 7.
   on the day. Inland crude plants are invisible.
 - **Free now:** save JODI's file on each release date from December 21, 2026 to build first-release history.
 
-## 2.13 Data center switch-on. PROPOSAL, nothing locked. Gate 0 done (`FINDINGS.md` 8)
+## 2.13 Data center switch-on. CLOSED 2026-12-22 after Gate 1 failed (`FINDINGS.md` 8)
 **Question:** can free satellite heat data tell when a large US data center starts running, and how fast it ramps?
 Paper research only. Sites: `config/datacenters.csv` (63 campuses from Epoch AI, CC BY 4.0). DC03, DC52 and the
 Goodyear warehouse were used for the Gate 0 sanity check and are out of any test.
@@ -789,3 +789,4 @@ asks first whether *any* site shows heat, before any timing test.
 - **Scored 2026-12-22: gate FAILS** (median AUC 0.56; 2 of 24 sites at >= 0.75). Two sites show heat (Canton,
   Colossus 1), so the track stops for the user's decision, as written. Correction found after scoring: the bias note
   above is backwards. Warm construction ground raises the pre-operation baseline, which works against finding heat.
+- **Closed 2026-12-22 (user):** 2 hits in 24 is not a usable tracker. Gates 2-4 will not run.

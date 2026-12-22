@@ -1,6 +1,9 @@
 # Findings
 
 ## 8. Data center switch-on: Gate 0 scoping and Gate 1 (2026-12-22)
+**TRACK CLOSED 2026-12-22 (user's decision).** Gate 1 failed, and 2 heat signals in 24 campuses, one of them a
+converted factory with gas turbines parked around it, is not a usable tracker. No further gates.
+
 **On a first look, no heat from operation shows up.** At a campus running since 2023 (Goodyear, AZ), neither Landsat
 by day nor ECOSTRESS at night shows operation. A finished but unpowered building (Muskogee, OK) shifted night
 temperature as much as the running one. Coverage is fine; the signal is the problem. Proposal: `PLAN.md` 2.13.
@@ -108,9 +111,9 @@ locked in `1dcbee7` before download (`PLAN.md` 2.13, Gate 1). ECOSTRESS nights, 
 - Caveats: placebos were picked from map tags; Storey County's is the Tesla Gigafactory, and Bristow and NVA02 share
   a shopping mall. Pre-operation and running windows differ in years, so slow climate or land-use drift isn't removed.
 
-**Reading:** free night thermal data does not, in general, show a large data center switching on. It can at two sites,
-one of which (Colossus 1) is an unusual retrofit. Per the locked rules the track stops here for the user: closing it,
-or testing only the two leads on new data, are both open. Reproduce: `dc_gate1 fetch`, then `score` (refuses a second run).
+**Reading:** free night thermal data does not, in general, show a large data center switching on. It did at two
+sites, one of them an unusual retrofit. The track is closed (see the top of this section).
+Reproduce: `dc_gate1 fetch`, then `score` (refuses a second run).
 Output: `data/datacenters/gate1/results.csv`, `score_output.txt`.
 
 ### Verdict
