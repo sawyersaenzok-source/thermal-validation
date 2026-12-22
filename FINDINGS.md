@@ -1,6 +1,6 @@
 # Findings
 
-## 8. Data center switch-on: Gate 0 scoping (2026-12-22)
+## 8. Data center switch-on: Gate 0 scoping and Gate 1 (2026-12-22)
 **On a first look, no heat from operation shows up.** At a campus running since 2023 (Goodyear, AZ), neither Landsat
 by day nor ECOSTRESS at night shows operation. A finished but unpowered building (Muskogee, OK) shifted night
 temperature as much as the running one. Coverage is fine; the signal is the problem. Proposal: `PLAN.md` 2.13.
@@ -69,6 +69,49 @@ CoreWeave Muskogee (shell finished June 2026, not running); the largest OpenStre
   *cooler* (shaded equipment on concrete replacing desert). Muskogee's cooling yard is 1 ECOSTRESS pixel, too small.
 - Limits: one running site, an estimated go-live date, 26 running night passes. It doesn't prove there's no signal,
   but it gives no reason to expect a strong one.
+
+### Gate 1: night heat at 24 running campuses (scored once, 2026-12-22)
+**Gate fails; two sites show heat, so the track stops for the user's decision rather than closing.** Rules and sites
+locked in `1dcbee7` before download (`PLAN.md` 2.13, Gate 1). ECOSTRESS nights, 2018-07 to 2026-11.
+
+| Mark | Needed | Result |
+|---|---|---|
+| Median site AUC (running vs. pre-operation, season-adjusted) | >= 0.70 | **0.56** FAIL |
+| Sites at >= 0.75 | at least a third (8) | **2** FAIL |
+| Above placebo median | yes | 0.56 vs. 0.43, yes |
+| More sites than placebos at >= 0.75 | yes | 2 vs. 0, yes |
+
+| Site | AUC (95% interval) | Shift | Running passes | Placebo AUC | Date grade |
+|---|---|---|---|---|---|
+| **Amazon Madison Mega Site (Canton, MS)** | 0.80 (0.67-0.91) | +0.71 K | 20 | 0.48 | estimated |
+| **Colossus 1 (Memphis)** | 0.76 (0.66-0.86) | +0.75 K | 30 | 0.43 | reported |
+| Google Columbus | 0.68 (0.59-0.77) | +0.31 K | 59 | 0.58 | estimated |
+| Fairwater Wisconsin | 0.68 (0.47-0.85) | +0.30 K | 13 | 0.34 | reported |
+| New Carlisle (Project Rainier) | 0.65 (0.52-0.77) | +0.14 K | 22 | 0.54 | estimated |
+| 14 more | 0.46-0.64 | | | | |
+| Stargate Abilene | 0.36 (0.22-0.52) | -0.32 K | 27 | too small | reported |
+| Papillion, QTS Richmond | 0.33 | -0.26 to -0.27 K | 55-99 | 0.51, 0.33 | seen |
+
+- **The two hits** pass the locked per-site rule (AUC >= 0.75, permutation p < 0.002, placebo under 0.60). Both are
+  also >= 0.72 against the last pre-operation year alone, so construction alone doesn't explain them.
+  - Colossus 1 is a closed Electrolux factory refitted in 2024, with gas turbines parked around it. A cold empty
+    building turned into the densest GPU hall in the set, so it is the easiest case there is. The turbines can't be
+    separated from the building: their outline is under 10 pixels.
+  - Canton: date estimated by Epoch (roofs + 5 months), 20 running passes.
+- **Five sites run cooler after start-up** (AUC under 0.40), including Abilene, Papillion and Richmond. Pre-operation
+  includes construction, and disturbed ground is warm at night, so the test likely understates heat. `PLAN.md` said
+  the bias leaned toward finding heat; that was backwards.
+- Gas sites: on-site turbines didn't help as a group (New Albany 0.58, Colossus 2 0.46, Abilene 0.36). Generator
+  outlines alone: New Albany 0.68, Colossus 2 0.60.
+- Passes: 4,607 usable, 3,064 dropped for cloud, 3,960 not imaged (off-swath). 2-6 crops failed to download at 11 sites.
+- Placebos scored at 17 sites: 5 were under 10 pixels and 2 sites had none.
+- Caveats: placebos were picked from map tags; Storey County's is the Tesla Gigafactory, and Bristow and NVA02 share
+  a shopping mall. Pre-operation and running windows differ in years, so slow climate or land-use drift isn't removed.
+
+**Reading:** free night thermal data does not, in general, show a large data center switching on. It can at two sites,
+one of which (Colossus 1) is an unusual retrofit. Per the locked rules the track stops here for the user: closing it,
+or testing only the two leads on new data, are both open. Reproduce: `dc_gate1 fetch`, then `score` (refuses a second run).
+Output: `data/datacenters/gate1/results.csv`, `score_output.txt`.
 
 ### Verdict
 Not worth a scored test as proposed. If continued, Gate 1 (`PLAN.md` 2.13) asks only "does any campus show night

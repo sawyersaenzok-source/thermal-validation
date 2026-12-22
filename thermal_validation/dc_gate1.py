@@ -168,7 +168,15 @@ def fetch_crop(granule: str, key: str, lon: float, lat: float, half: float) -> s
 
 def night_granules(lon, lat, flags) -> pd.DataFrame:
     eco.DROP_TILES, eco.PERIOD = set(), f"{PERIOD[0]}T00:00:00Z,{PERIOD[1]}T23:59:59Z"
-    d = eco.latest(eco.granules(lon, lat))
+    for attempt in range(5):  # the catalog sometimes drops the connection
+        try:
+            names = eco.granules(lon, lat)
+            break
+        except requests.RequestException:
+            if attempt == 4:
+                raise
+            time.sleep(20 * (attempt + 1))
+    d = eco.latest(names)
     d["when"] = pd.to_datetime(d.t, format="%Y%m%dT%H%M%S")
     d["location"] = [flags.get((o, s), "none") for o, s in zip(d.orbit, d.scene)]
     night = np.array([sun_elevation(t, lon, lat) < 0 for t in d.when])
@@ -209,10 +217,16 @@ def masks(target_feats, avoid_feats, crs, shape, transform):
     return tgt, (dist >= RING[0]) & (dist <= RING[1]) & away
 
 
+_MASKS: dict = {}
+
+
 def measure(path, target_feats, avoid_feats) -> dict:
     with rasterio.open(path) as src:
         k, c = src.read()
-        tgt, bg = masks(target_feats, avoid_feats, src.crs, src.shape, src.transform)
+        key = (id(target_feats), id(avoid_feats), src.crs.to_string(), tuple(src.transform)[:6], src.shape)
+        if key not in _MASKS:  # same grid, same outlines: same masks (speed only)
+            _MASKS[key] = masks(target_feats, avoid_feats, src.crs, src.shape, src.transform)
+        tgt, bg = _MASKS[key]
     imaged = np.isfinite(k) | (c == 1)
     clear = np.isfinite(k) & (c == 0)
     row = dict(px=int(tgt.sum()), target_clear=clear[tgt].mean() if tgt.any() else np.nan,
@@ -291,6 +305,7 @@ def run_score() -> None:
         for name, tf in targets.items():
             key = f"{s.site_id}_{'placebo' if name == 'placebo' else 'site'}"
             avoid = feats if name != "placebo" else feats + tf
+            _MASKS.clear()  # keys use object ids, which can be reused once a list is freed
             m = []
             for r in g.itertuples():
                 p = D / "eco" / key / f"{r.granule}.tif"
@@ -298,6 +313,9 @@ def run_score() -> None:
                     m.append(dict(site_id=s.site_id, target=name, granule=r.granule, orbit=r.orbit, when=r.when,
                                   **measure(p, tf, avoid)))
             m = pd.DataFrame(m)
+            if m.empty:
+                rows.append(dict(site_id=s.site_id, name=s.entries, target=name, auc=np.nan, note="no crops"))
+                continue
             m["cover"] = m.target_clear.fillna(0) + m.bg_clear.fillna(0)
             m = m.sort_values("cover").drop_duplicates("orbit", keep="last").sort_values("when")  # one per orbit
             lon = s.lon

@@ -786,3 +786,6 @@ asks first whether *any* site shows heat, before any timing test.
   `FINDINGS.md`. Gate fails but a site shows heat: stop and report those sites to the user.
 - Scored once; `score` refuses to run again. Known bias: pre-operation includes construction, which raised night dT
   at Muskogee, so this test leans toward finding heat.
+- **Scored 2026-12-22: gate FAILS** (median AUC 0.56; 2 of 24 sites at >= 0.75). Two sites show heat (Canton,
+  Colossus 1), so the track stops for the user's decision, as written. Correction found after scoring: the bias note
+  above is backwards. Warm construction ground raises the pre-operation baseline, which works against finding heat.

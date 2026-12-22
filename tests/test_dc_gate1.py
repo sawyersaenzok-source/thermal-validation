@@ -52,3 +52,34 @@ def test_score_one_detects_step_and_guards():
 
 def test_auc():
     assert g.auc([2, 3], [0, 1]) == 1.0 and g.auc([1], [1]) == 0.5 and np.isnan(g.auc([], [1]))
+
+
+def _crop(tmp_path, k, c):
+    import rasterio
+    from rasterio.transform import from_origin
+    p = tmp_path / "c.tif"
+    with rasterio.open(p, "w", driver="GTiff", width=k.shape[1], height=k.shape[0], count=2, dtype="float32",
+                       crs="EPSG:32614", transform=from_origin(500000, 4000000, 70, 70), nodata=np.nan) as d:
+        d.write(np.stack([k, c]).astype("float32"))
+    return p
+
+
+def _square_feature(x0, y0, size_m):
+    from rasterio.warp import transform_geom
+    ring = [(x0, y0), (x0 + size_m, y0), (x0 + size_m, y0 - size_m), (x0, y0 - size_m), (x0, y0)]
+    geom = transform_geom("EPSG:32614", "EPSG:4326", {"type": "Polygon", "coordinates": [ring]})
+    return {"type": "Feature", "properties": {"type": "Building"}, "geometry": geom}
+
+
+def test_measure_mean_minus_median_and_reasons(tmp_path):
+    n = 60                                       # 4.2 km square of 70 m pixels
+    k = np.full((n, n), 290.0)
+    tgt = _square_feature(500000 + 25 * 70, 4000000 - 25 * 70, 10 * 70)
+    k[25:35, 25:35] = 293.0
+    c = np.zeros((n, n))
+    r = g.measure(_crop(tmp_path, k, c), [tgt], [tgt])
+    assert r["reason"] == "" and abs(r["dT"] - 3.0) < 0.2 and r["px"] >= 80
+    cloudy = c.copy(); cloudy[20:40, 20:40] = 1; k2 = k.copy(); k2[20:40, 20:40] = np.nan
+    assert g.measure(_crop(tmp_path, k2, cloudy), [tgt], [tgt])["reason"] == "cloud"
+    off = np.full((n, n), 2.0); k3 = np.full((n, n), np.nan)
+    assert g.measure(_crop(tmp_path, k3, off), [tgt], [tgt])["reason"] == "not imaged"
