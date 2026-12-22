@@ -17,6 +17,8 @@ Read `PLAN.md` before proposing or running an analysis. Put results in
 - **2023-01 to 2026-09 is now used up.** Any new analysis on it is exploratory. A
   new claim needs new plants or later dates, with rules fixed first.
 - Don't change `final.py`, the outlines or the pass marks to revise this verdict.
+- **Data centers (PLAN 2.13):** Gate 0 done 2026-12-22, nothing scored or locked. DC03, DC52 and the Goodyear
+  warehouse placebo were used for the sanity check: keep them out of any test.
 
 ## Domain rules (easy to get wrong)
 
@@ -59,4 +61,6 @@ pytest
 - `python -m thermal_validation.outlines` redraws the review images.
 - `python -m thermal_validation.stage2` scores all 18 plants; `stage2_checks` runs the
   follow-ups and chart.
+- `python -m thermal_validation.dc_sites`, `dc_coverage`, `dc_sanity` rebuild the data center list, scene counts and
+  sanity check.
 - `python -m thermal_validation.pilot` runs the pilot; `pilot_diagnostics` runs the follow-ups.

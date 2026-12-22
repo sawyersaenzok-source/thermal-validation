@@ -692,3 +692,69 @@ already say about monthly crude burn? Scoping: `FINDINGS.md` 7.
 - **Limits:** today's JODI file holds revised values, so the test isn't what a reader would have known
   on the day. Inland crude plants are invisible.
 - **Free now:** save JODI's file on each release date from December 21, 2026 to build first-release history.
+
+## 2.13 Data center switch-on. PROPOSAL, nothing locked. Gate 0 done (`FINDINGS.md` 8)
+**Question:** can free satellite heat data tell when a large US data center starts running, and how fast it ramps?
+Paper research only. Sites: `config/datacenters.csv` (63 campuses from Epoch AI, CC BY 4.0). DC03, DC52 and the
+Goodyear warehouse were used for the Gate 0 sanity check and are out of any test.
+
+**Gate 0 says the plain version of this won't work.** Neither the day nor the night signal showed operation at a
+site running since 2023, and a finished but unpowered building shifted as much as the running one. So Gate 1 below
+asks first whether *any* site shows heat, before any timing test.
+
+### Truth: what "go-live" means and how wrong it can be
+| Grade | Source | Likely error |
+|---|---|---|
+| A, reported | operator, utility or regulator names a date of first workload or energization (7 of 63) | weeks; announcements can trail energization by 1-3 months (Fairwater WI: equipment online in April, announced June 23; Epoch says May 15) |
+| B, seen | Epoch saw operation in optical or drone images: vapor plumes, turning fans (3 of 63) | about 1 month, but only an upper bound: it was already running |
+| C, estimated | Epoch's rule of thumb, e.g. roof complete + 5 months (53 of 63) | Epoch's own figure: 80% within 6 months |
+- **Heat starts before go-live.** Commissioning runs load banks at full power for weeks. The true heat event is a window from
+  first energization to go-live, not a date.
+- Campuses come up a building at a time: the event list is per building (`events` column), not per campus.
+- **Circularity:** grade B uses images. Optical imagery isn't thermal, but plumes and fans are the same physics, so B
+  dates count as truth only in a secondary run.
+- Grade C dates can't test timing, only "before vs. well after". Main timing test: grade A only.
+
+### Signal and background (proposed)
+- **Night first** (ECOSTRESS, 70 m): no sun on roofs. Landsat by day (100 m TIRS) is secondary; Gate 0 showed roofs
+  and cleared land dominate it.
+- Target: Epoch cooling outlines (towers, chillers) and the 30 m pixels touching them. Report pixel counts; a site needs
+  at least 10 ECOSTRESS pixels in its target (Muskogee's cooling yard is 1).
+- dT = mean target minus median background (not the 90th percentile, which reads about +0.6 to +0.9 K over a bare
+  field at night; see Gate 0). Background: 250-1000 m ring, same land cover, away from every outlined feature,
+  other data centers, power plants and roads with heavy traffic.
+- One observation per site per orbit or Landsat pass; 80% clear target and background; report off-swath separately
+  from cloud (ECOSTRESS catalog hits include orbits that missed the site).
+
+### Season baseline
+- The baseline is the **built but unpowered** phase (roof complete to first energization), not bare land: building
+  alone can move night dT as much as running: +0.3 K at the unpowered Muskogee shell, the same as at running Goodyear.
+  Bare-land years are a second baseline.
+- Season model: day of year, background temperature, hour of night; fitted on baseline passes only, applied unchanged after.
+- Gas turbines: score sites with on-site or adjacent gas (11 of 63) as a separate group; mask the turbine block
+  out of the target and also report it as its own signal.
+
+### Placebos
+- Space: for each site, the largest OpenStreetMap warehouse 3-15 km away, built before the site's construction, same scenes.
+- Time: the same test at fake go-live dates 12 and 24 months before the real one (baseline only). Gives the false alarm rate.
+- Unpowered: sites in their built-but-unpowered window are negatives.
+
+### Gates (each must pass before the next download)
+1. **Any heat at all? (development, 2018-07 to 2026-11, half the operational campuses, drawn at random)**
+   Night dT of the running phase vs. built-unpowered phase, season-adjusted, within site. Continue only if
+   the median AUC is at least 0.70, at least a third of sites pass 0.75, and both beat the warehouse placebo.
+2. **Timing on history (the other half, scored once).** Change-point on season-adjusted night dT; the estimate is the
+   first date after which a 60-day rolling mean stays above the baseline 90th percentile. Pass: for grade A events,
+   at least 60% within 90 days of the reported date; fake dates flag at most 20%.
+3. **Ramp.** Within site, Spearman of adjusted dT with Epoch's operational IT MW at the pass date, sites with at
+   least 2 building steps. Pass: median at least 0.40, interval above 0, warehouse placebo near 0. Epoch MW is itself
+   estimated, so this can show at best "more buildings, more heat".
+4. **Live test (locked before any of these switch on).** The 15 campuses under construction (2027-2028 events).
+   Freeze the rule; one prediction per building of "running by date X"; score after the reported dates appear.
+
+### Limits stated up front
+- Evaporative cooling (towers) dumps heat as vapor, which hid heat at wet-cooled power plants (`FINDINGS.md` 3). Most
+  of these campuses don't say which they use (34 of 63 not stated).
+- Old halls, bitcoin mines and factories on or next to 15 sites were already hot before the AI buildings.
+- Dense clusters (Northern Virginia, New Albany, Phoenix West Valley) leave no clean background.
+- Epoch dates for 53 of 63 sites are Epoch's own estimates, so a failure may be the answer key's fault.

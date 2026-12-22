@@ -1,5 +1,80 @@
 # Findings
 
+## 8. Data center switch-on: Gate 0 scoping (2026-12-22)
+**On a first look, no heat from operation shows up.** At a campus running since 2023 (Goodyear, AZ), neither Landsat
+by day nor ECOSTRESS at night shows operation. A finished but unpowered building (Muskogee, OK) shifted night
+temperature as much as the running one. Coverage is fine; the signal is the problem. Proposal: `PLAN.md` 2.13.
+Nothing was scored. Paper research only.
+
+### 1. Sites (`config/datacenters.csv`, outlines in `config/datacenter_outlines.geojson`)
+- Source: Epoch AI, "AI data centers" (CC BY 4.0), saved 2026-12-21, hashes in `config/epoch_sha256.txt`. It gives
+  building, cooling, substation and generator outlines, plus a dated timeline per site. Rule fixed before counting
+  scenes: US, planned power of at least 100 MW, entries less than 1.5 km apart merged into one campus.
+- **63 campuses**, 3 over the asked-for 30-60. Raising the cut to 125 MW would leave 59. 48 are running (by Epoch's
+  dates), 15 under construction, with first power due 2026-12 to 2028.
+- First power by year: 2021: 1, 2023: 4, 2024: 12, 2025: 14, 2026: 21, 2027: 6, 2028: 5.
+- **Gas at or next to the site (11):** on-site now at Colossus 1, Stargate Abilene and New Albany (Meta's Socrates
+  plants); planned at Bowling Green, Goodnight, Shackelford and Stargate New Mexico (fuel cells since 2026); adjacent
+  or nearby at Colossus 2 (Southaven), Hyperion and Eagle Mountain (both planned), and Abernathy (an existing gas
+  plant). Checked by hand with a source each (`gas_source` column).
+- **Old heat on site (15):** bitcoin mines (Lake Mariner, Denton, Helios, Barber Lake), factories (Colossus 1,
+  Lordstown), warehouse retrofits, older halls. Epoch tracks only the new AI buildings, so older running halls at
+  The Dalles, Council Bluffs, Los Lunas or Eagle Mountain are not outlined.
+- Cooling type is stated in Epoch's notes for only 29 of 63.
+
+### 2. How good are the dates?
+| Grade | Sites | What it is |
+|---|---|---|
+| Reported | 7 | company, utility or regulator date with a link |
+| Seen | 3 | Epoch saw vapor plumes or turning fans in images |
+| Estimated | 53 | Epoch's rule of thumb, e.g. "roof complete + 5 months"; Epoch says 80% within 6 months |
+- Reports disagree by 1-3 months even for the best-known sites: Fairwater WI (equipment on in April 2026, Epoch May 15,
+  announced June 23); Stargate Abilene (Sept 26 vs. Sept 30 vs. "October").
+- A timing test is possible only on the 7 reported dates, plus new events after the rules are locked.
+
+### 3. Scenes (catalogs only; `dc_coverage`)
+| Per site, median | Landsat 8/9, scene cloud under 20% | ECOSTRESS nights, catalog hits |
+|---|---|---|
+| Per year | 16 (13 before 2022, 24 since Landsat 9) | 86 (2019-2025) |
+| Year before first power (running sites) | 22 | 55 with a Best or Good location flag |
+| Lowest site | 6.6 a year (Columbus and New Albany, OH) | 63 |
+- **ECOSTRESS catalog hits overstate a lot.** A hit means the site's tile was touched, not the site itself. At the three
+  sanity sites only 11-46% of night hits imaged the site with both target and background 80% clear: about 7 a year at
+  Goodyear, 9 at the warehouse, 21 at Muskogee.
+- Real cloud (NASA flag) was about 5% of imaged pixels at Goodyear; most losses there were off-swath.
+- The 15 sites under construction get 7.6-31.8 clear Landsat passes a year (median 17), enough for a baseline.
+
+### 4. Sanity check: 3 sites, all now out of any test (`dc_sanity`)
+Picked before opening any image: Microsoft Goodyear + Stream Phoenix (running since 2023, Epoch estimate);
+CoreWeave Muskogee (shell finished June 2026, not running); the largest OpenStreetMap warehouse 3-10 km from Goodyear
+(8.9 ha, 3.3 km). Target = building + cooling outlines; background 250-1000 m; dT = 90th percentile minus median.
+
+| Site, phase | Landsat day dT (passes) | ECOSTRESS night dT (passes) |
+|---|---|---|
+| Goodyear, before construction | -0.09 (45) | 0.84 (25) |
+| Goodyear, construction | 1.40 (47) | 0.91 (13) |
+| Goodyear, running | -0.05 (119) | 1.12 (26) |
+| Muskogee, before construction | 1.65 (168) | 0.60 (133) |
+| Muskogee, construction | 1.57 (53) | 0.40 (32) |
+| Muskogee, built, not running | 0.89 (16) | 0.91 (13) |
+| Warehouse, 2019-2026 | -2.51 (161) | 0.04 (78) |
+
+- **Running vs. before construction, Goodyear:** night AUC 0.58 (+0.28 K); day 0.45 (+0.04 K).
+- **Not running vs. before construction, Muskogee:** night AUC 0.64 (+0.31 K). So building alone matches the running
+  site's shift.
+- By day the roofs are bright and look like the ground; construction (bare soil) is the warmest phase.
+- The statistic reads +0.6 to +0.9 K over bare fields at night, because the 90th percentile of a small target sits
+  above a background median by chance. Use a mean.
+- **Variant tried after seeing the above:** target = cooling outlines only. Goodyear night AUC 0.47 (+0.01 K); day 2.75 K
+  *cooler* (shaded equipment on concrete replacing desert). Muskogee's cooling yard is 1 ECOSTRESS pixel, too small.
+- Limits: one running site, an estimated go-live date, 26 running night passes. It doesn't prove there's no signal,
+  but it gives no reason to expect a strong one.
+
+### Verdict
+Not worth a scored test as proposed. If continued, Gate 1 (`PLAN.md` 2.13) asks only "does any campus show night
+heat against its own unpowered phase?", on half the running sites, before any timing or ramp test.
+Reproduce: `dc_sites`, `dc_coverage`, `dc_sanity`. Epoch's dates and outlines are their estimates; cite "Epoch AI, 'AI data centers'".
+
 ## 7. Saudi crude burn: scoping (2026-12-19, metadata and web only)
 **Feasible on images, weak on the link.** Skies are clear and the answer key is free, but a plume
 shows output, not fuel; much crude is burned inland; and season plus last month's figure already
