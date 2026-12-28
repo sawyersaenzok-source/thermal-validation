@@ -9,11 +9,15 @@ __pycache__/
 build/
 dist/
 .pytest_cache/
+.ipynb_checkpoints/
+*.tmp
 .coverage
 htmlcov/
 
 # Secrets
 .env
+.env.*
+!.env.example
 *.pem
 *.key
 
